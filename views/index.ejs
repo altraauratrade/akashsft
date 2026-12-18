@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.png"/>
+    <link rel="stylesheet" href="css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="css/aos.css"/>
+    <link rel="stylesheet" href="css/cartModal.css"/>
+    <link rel="stylesheet" href="css/planModal.css"/>
+    <link rel="stylesheet" href="css/checkout.css"/>
+    <link rel="stylesheet" href="fonts/stylesheet.css"/>
+    <link rel="stylesheet" href="assets/css/global.css"/>
+    <link rel="stylesheet" href="assets/dist/output.css"/>
+    <link rel="stylesheet" href="v3/css/common.css"/>
+    <link rel="stylesheet" href="v3/css/style.css"/>
+    <link rel="stylesheet" href="v3/css/custom.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" strategy="beforeInteractive"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="assets/js/global.js"></script>
+    <title>AkashFT | Home</title>
+    <meta name="author" content="AkashFT"/>
+    <meta name="keywords" content="AkashFT | Home"/>
+    <meta name="description" content="AkashFT is an educational platform that provides cutting-edge tools for our community to master digital currencies."/>
+    <meta property="og:title" content="AkashFT | Home"/>
+    <meta property="og:description" content="AkashFT is an educational platform that provides cutting-edge tools for our community to master digital currencies."/>
+    <meta property="og:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:creator" content="AkashFT"/>
+    <meta name="twitter:title" content="AkashFT | Home"/>
+    <meta name="twitter:site" content="@AkashFT"/>
+    <meta name="twitter:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+    <meta name="twitter:description" content="AkashFT is an educational platform that provides cutting-edge tools for our community to master digital currencies."/>
+    <link rel="preload" href="_next/static/css/99b4e000.41069818.chunk.css" as="style"/>
+    <link rel="stylesheet" href="_next/static/css/99b4e000.41069818.chunk.css" data-n-g=""/>
+    <link rel="preload" href="_next/static/css/styles.b58c44ba.chunk.css" as="style"/>
+    <link rel="stylesheet" href="_next/static/css/styles.b58c44ba.chunk.css" data-n-g=""/>
+    <style>
+        .ant-badge {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #facc15;
+            color: #000;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .cart-count.active {
+            display: inline-block;
+        }
+        .country-select, .language-select {
+            background-color: #333;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            padding: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .language-select {
+            max-height: 300px;
+            overflow-y: auto;
+            display: block;
+        }
+        /* Mobile Navigation Styles */
+        @media (max-width: 1023px) {
+            .mobile-nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 999;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-nav-overlay.active {
+                transform: translateX(0);
+            }
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 2rem;
+            }
+            .mobile-nav-link {
+                color: white;
+                font-size: 1.1rem;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+            }
+            .mobile-nav-link:hover {
+                color: #facc15;
+                background: rgba(255, 255, 255, 0.1);
+            }
+            .mobile-nav-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            .mobile-login-btn {
+                background: transparent;
+                color: white;
+                border: 1px solid #facc15;
+                padding: 1rem 2rem;
+                border-radius: 9999px;
+                font-weight: 600;
+                text-align: center;
+                transition: all 0.2s ease;
+            }
+            .mobile-login-btn:hover {
+                background: #facc15;
+                color: #000;
+            }
+            .mobile-get-started-btn {
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                padding: 1rem 2rem;
+                border-radius: 9999px;
+                font-weight: 600;
+                text-align: center;
+                box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+                transition: all 0.2s ease;
+            }
+            .mobile-get-started-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.6);
+            }
+            .mobile-cart-icon {
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                z-index: 1000;
+                background: rgba(0, 0, 0, 0.8);
+                padding: 0.5rem;
+                border-radius: 50%;
+                backdrop-filter: blur(10px);
+            }
+            .hamburger-menu {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                cursor: pointer;
+                z-index: 1001;
+            }
+            .hamburger-line {
+                width: 25px;
+                height: 3px;
+                background: white;
+                border-radius: 2px;
+                transition: all 0.3s ease;
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+            /* Plan Modal Styles */
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .overlay.active {
+                display: flex;
+            }
+            .modal {
+                background: white;
+                border-radius: 12px;
+                padding: 2rem;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                animation: modalSlideIn 0.3s ease-out;
+            }
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px) scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+            .close-btn {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: #666;
+                transition: color 0.2s ease;
+            }
+            .close-btn:hover {
+                color: #facc15;
+            }
+            .plans {
+                display: grid;
+                gap: 1rem;
+                margin: 2rem 0;
+            }
+            .plan {
+                border: 2px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 1.5rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            .plan::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+                transition: left 0.5s;
+            }
+            .plan:hover::before {
+                left: 100%;
+            }
+            .plan:hover {
+                border-color: #facc15;
+                box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+                transform: translateY(-2px);
+            }
+            .plan.selected {
+                border-color: #facc15;
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.3);
+            }
+            .plan h3 {
+                margin: 0 0 0.5rem 0;
+                font-size: 1.2rem;
+                font-weight: 600;
+            }
+            .plan p {
+                margin: 0 0 1rem 0;
+                font-weight: bold;
+                color: #facc15;
+                font-size: 1.1rem;
+            }
+            .plan button {
+                background: transparent;
+                border: 1px solid #facc15;
+                color: #facc15;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-weight: 500;
+            }
+            .plan button:hover {
+                background: #facc15;
+                color: #000;
+            }
+            .plan.selected button {
+                background: #000;
+                color: #facc15;
+                border-color: #000;
+            }
+            .continue-btn {
+                width: 100%;
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                border: none;
+                padding: 1rem;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            .continue-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+            }
+            .continue-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none;
+            }
+            .details-modal {
+                background: white;
+                border-radius: 12px;
+                padding: 2rem;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                animation: modalSlideIn 0.3s ease-out;
+            }
+            .details-modal h3 {
+                margin: 0 0 0.5rem 0;
+                color: #333;
+                font-size: 1.3rem;
+                font-weight: 600;
+            }
+            .details-modal p {
+                font-weight: bold;
+                color: #facc15;
+                margin: 0 0 1.5rem 0;
+                font-size: 1.1rem;
+            }
+            .details-modal ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            .details-modal li {
+                padding: 0.8rem 0;
+                border-bottom: 1px solid #e5e7eb;
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+            .details-modal li:last-child {
+                border-bottom: none;
+            }
+            .cart-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .cart-modal.active {
+                display: flex;
+            }
+            @media (max-width: 1023px) {
+                .cart-modal {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                .cart-items, .order-summary {
+                    max-width: 90%;
+                    margin: 0.5rem;
+                }
+            }
+            @media (min-width: 1024px) {
+                .cart-modal {
+                    flex-direction: row;
+                    gap: 2rem;
+                }
+                .cart-items {
+                    flex: 2;
+                    max-width: 60%;
+                }
+                .order-summary {
+                    flex: 1;
+                    max-width: 35%;
+                }
+            }
+            .cart-items, .order-summary {
+                background: white;
+                border-radius: 12px;
+                padding: 2rem;
+                max-width: 400px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                margin: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            .cart-items {
+                flex: 2;
+            }
+            .order-summary {
+                flex: 1;
+            }
+            .button {
+                width: 100%;
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                border: none;
+                padding: 1rem;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                margin: 0.5rem 0;
+                transition: all 0.3s ease;
+            }
+            .button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+            }
+            .cart-empty {
+                text-align: center;
+                padding: 2rem;
+                color: #666;
+            }
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                margin: 1rem 0;
+                font-size: 1.1rem;
+            }
+            .summary-line span:first-child {
+                font-weight: 500;
+            }
+            .summary-line span:last-child {
+                font-weight: bold;
+                color: #facc15;
+            }
+        }
+        @media (min-width: 1024px) {
+            .mobile-nav-overlay,
+            .hamburger-menu,
+            .mobile-cart-icon {
+                display: none !important;
+            }
+        }
+        /* Page Content Styling */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 200px);
+            box-sizing: border-box;
+        }
+        @media (min-width: 1024px) {
+            .page-container {
+                margin-top: 140px;
+                padding: 3rem 2rem;
+                max-width: 1000px;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .page-container {
+                margin-top: 130px;
+                padding: 2.5rem 1.5rem;
+                max-width: 900px;
+            }
+        }
+        @media (max-width: 767px) {
+            .page-container {
+                margin-top: 120px;
+                padding: 2rem 1rem;
+                max-width: 100%;
+            }
+        }
+        .trading-challenges__Wrapper-sc-18f5scf-0 {
+            width: 100%;
+            max-width: 100%;
+        }
+        .doc-content {
+            width: 100%;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-size: 16px;
+            color: #333;
+        }
+        .doc-content h3 {
+            color: #333;
+            font-size: 1.25rem;
+            margin: 1.5rem 0 1rem 0;
+            font-weight: 600;
+        }
+        .doc-content p {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+        .doc-content ul, .doc-content ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+        .doc-content li {
+            margin-bottom: 0.5rem;
+        }
+        .v3_container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        @media (min-width: 1024px) {
+            .v3_container {
+                padding: 0 2rem;
+            }
+        }
+        @media (max-width: 767px) {
+            .v3_container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="__next">
+        <div class="Home unauther-user">
+            <header class="fixed top-0 w-full z-20 transition-all duration-150">
+                <div class="w-full relative">
+                    <div class="relative z-10 flex items-center justify-center h-full px-4 md:px-16 py-[2px] font-onest-regular font-bold text-sm leading-medium_0 text-white bg-gradient-to-b from-black to-black/80">
+                        <div class="relative z-50 flex items-center h-full justify-between w-full max-w-[1440px]">
+                            <div>
+                                <div class="ant-dropdown-trigger currency-cont" style="display:flex;align-items:center">
+                                    <div class="country-flag__Wrapper-sc-j9sh7q-0 JHSUU">
+                                        <div class="container">
+                                            <select class="country-select" name="country" aria-label="Select Country">
+                                                <option value="">Select Country</option>
+                                                <option value="AF">Afghanistan</option>
+                                                <option value="AL">Albania</option>
+                                                <option value="DZ">Algeria</option>
+                                                <option value="ZW">Zimbabwe</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="others-container max-md:hidden"></div>
+                            <div class="relative">
+                                <select class="language-select" name="language" aria-label="Select Language">
+                            <option value="">Select Language</option>
+                            <option value="af">Afrikaans</option>
+                            <option value="sq">Albanian</option>
+                            <option value="am">Amharic</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hy">Armenian</option>
+                            <option value="az">Azerbaijani</option>
+                            <option value="eu">Basque</option>
+                            <option value="be">Belarusian</option>
+                            <option value="bn">Bengali</option>
+                            <option value="bs">Bosnian</option>
+                            <option value="bg">Bulgarian</option>
+                            <option value="ca">Catalan</option>
+                            <option value="ceb">Cebuano</option>
+                            <option value="ny">Chichewa</option>
+                            <option value="zh-CN">Chinese (Simplified)</option>
+                            <option value="zh-TW">Chinese (Traditional)</option>
+                            <option value="co">Corsican</option>
+                            <option value="hr">Croatian</option>
+                            <option value="cs">Czech</option>
+                            <option value="da">Danish</option>
+                            <option value="nl">Dutch</option>
+                            <option value="en">English</option>
+                            <option value="eo">Esperanto</option>
+                            <option value="et">Estonian</option>
+                            <option value="tl">Filipino</option>
+                            <option value="fi">Finnish</option>
+                            <option value="fr">French</option>
+                            <option value="fy">Frisian</option>
+                            <option value="gl">Galician</option>
+                            <option value="ka">Georgian</option>
+                            <option value="de">German</option>
+                            <option value="el">Greek</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="ht">Haitian Creole</option>
+                            <option value="ha">Hausa</option>
+                            <option value="haw">Hawaiian</option>
+                            <option value="iw">Hebrew</option>
+                            <option value="hi">Hindi</option>
+                            <option value="hmn">Hmong</option>
+                            <option value="hu">Hungarian</option>
+                            <option value="is">Icelandic</option>
+                            <option value="ig">Igbo</option>
+                            <option value="id">Indonesian</option>
+                            <option value="ga">Irish</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="jw">Javanese</option>
+                            <option value="kn">Kannada</option>
+                            <option value="kk">Kazakh</option>
+                            <option value="km">Khmer</option>
+                            <option value="rw">Kinyarwanda</option>
+                            <option value="ko">Korean</option>
+                            <option value="ku">Kurdish (Kurmanji)</option>
+                            <option value="ky">Kyrgyz</option>
+                            <option value="lo">Lao</option>
+                            <option value="la">Latin</option>
+                            <option value="lv">Latvian</option>
+                            <option value="lt">Lithuanian</option>
+                            <option value="lb">Luxembourgish</option>
+                            <option value="mk">Macedonian</option>
+                            <option value="mg">Malagasy</option>
+                            <option value="ms">Malay</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="mt">Maltese</option>
+                            <option value="mi">Maori</option>
+                            <option value="mr">Marathi</option>
+                            <option value="mn">Mongolian</option>
+                            <option value="my">Myanmar (Burmese)</option>
+                            <option value="ne">Nepali</option>
+                            <option value="no">Norwegian</option>
+                            <option value="or">Odia (Oriya)</option>
+                            <option value="ps">Pashto</option>
+                            <option value="fa">Persian</option>
+                            <option value="pl">Polish</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="ro">Romanian</option>
+                            <option value="ru">Russian</option>
+                            <option value="sm">Samoan</option>
+                            <option value="gd">Scots Gaelic</option>
+                            <option value="sr">Serbian</option>
+                            <option value="st">Sesotho</option>
+                            <option value="sn">Shona</option>
+                            <option value="sd">Sindhi</option>
+                            <option value="si">Sinhala</option>
+                            <option value="sk">Slovak</option>
+                            <option value="sl">Slovenian</option>
+                            <option value="so">Somali</option>
+                            <option value="es">Spanish</option>
+                            <option value="su">Sundanese</option>
+                            <option value="sw">Swahili</option>
+                            <option value="sv">Swedish</option>
+                            <option value="tg">Tajik</option>
+                            <option value="ta">Tamil</option>
+                            <option value="tt">Tatar</option>
+                            <option value="te">Telugu</option>
+                            <option value="th">Thai</option>
+                            <option value="tr">Turkish</option>
+                            <option value="tk">Turkmen</option>
+                            <option value="uk">Ukrainian</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ug">Uyghur</option>
+                            <option value="uz">Uzbek</option>
+                            <option value="vi">Vietnamese</option>
+                            <option value="cy">Welsh</option>
+                            <option value="xh">Xhosa</option>
+                            <option value="yi">Yiddish</option>
+                            <option value="yo">Yoruba</option>
+                            <option value="zu">Zulu</option>
+</select>
+                            </div>
+                        </div>
+                    </div>
+                    <nav class="flex justify-center w-full h-24 bg-gradient-to-b from-black/80 to-transparent px-4 md:px-16">
+                        <div class="flex flex-row justify-between items-center w-full max-w-[1440px] cursor-pointer">
+                            <img src="assets/img/footer/goldLogo.png" alt="AkashFT Logo" class="w-auto h-12"/>
+                            <!-- Mobile Hamburger Menu -->
+                            <div class="lg:hidden hamburger-menu" id="hamburger-menu">
+                                <div class="hamburger-line"></div>
+                                <div class="hamburger-line"></div>
+                                <div class="hamburger-line"></div>
+                            </div>
+                            <!-- Desktop Navigation -->
+                            <div class="hidden lg:block">
+                                <div id="mobile-menu" class="flex flex-row justify-center items-center lg:gap-3 min-[1111px]:gap-12 font-onest-regular leading-medium_1 text-white lg:bg-transparent lg:backdrop-blur-none">
+                                    <a href="/#trade" class="text-[16px] hover:text-yellow-400 transition-colors">Trade</a>
+                                    <a href="/#live-sessions" class="text-[16px] hover:text-yellow-400 transition-colors">Live Sessions</a>
+                                    <a href="/#academy" class="text-[16px] hover:text-yellow-400 transition-colors">Academy</a>
+                                    <a href="/#tools" class="text-[16px] hover:text-yellow-400 transition-colors">Tools</a>
+                                </div>
+                            </div>
+                            <!-- Desktop Right Section -->
+                            <div class="hidden lg:flex flex-row items-center justify-center lg:gap-1 min-[1111px]:gap-4">
+                                <div class="v3_links v3_flex-center">
+                                    <a href="/login" target="_blank">Login</a>
+                                    <a href="/checkout" class="right-btn">Get Started</a>
+                                </div>
+                                
+                            </div>
+                            <!-- Mobile Cart Icon -->
+                            
+                        </div>
+                    </nav>
+                    <!-- Mobile Navigation Overlay -->
+                    <div class="mobile-nav-overlay lg:hidden" id="mobile-nav-overlay">
+                        <div class="mobile-nav-links">
+                            <a href="/#trade" class="mobile-nav-link">Trade</a>
+                            <a href="/#live-sessions" class="mobile-nav-link">Live Sessions</a>
+                            <a href="/#academy" class="mobile-nav-link">Academy</a>
+                            <a href="/#tools" class="mobile-nav-link">Tools</a>
+                        </div>
+                        <div class="mobile-nav-buttons">
+                            <a href="/login" class="mobile-login-btn">LOGIN</a>
+                            <button class="mobile-get-started-btn right-btn">Get Started Now</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="v3_subpage-header v3_hero-section v3-lr-spacing">
+                <video autoplay muted loop>
+                    <source src="assets/video/banner.mp4" type="video/mp4"/>
+                    Your browser does not support the video tag.
+                </video>
+                <div class="v3_subpage-header__content">
+                    <div class="v3_section-title">Welcome to AkashFT</div>
+                    <h1>Take Your Trading to the Next Level</h1>
+                </div>
+                <div class="v3_hero-bottom-area">
+                    <div class="v3_hero-bottom-text">
+                        <p>Step into the world of trading excellence and seize every opportunity with our advanced platform, expert guidance, and strategic insights for unrivaled financial success.</p>
+                        <a href="javascript:void(0)" class="v3_btn v3_btn__secondary">
+                            <span>
+                                get started now
+                                <img src="v3/images/icons/arrow-right.svg" alt="Arrow Right"/>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="v3_tap-and-alert-section v3_pt-150 v3-lr-spacing bg-black" id="trade">
+                <div class="v3_container">
+                    <div class="v3_subpage-section-heading">
+                        <div class="v3_section-title">Tap & Alerts</div>
+                        <h3 class="v3_title">Effortless Trading with Exact Entry Control</h3>
+                        <p>Leverage our tap to trade and trade alerts technology to start winning in the markets. Perfect your trading skills with precise entries by tapping approve on your favorite trade setups.</p>
+                    </div>
+                    <div class="v3_grid v3_column-3 v3_pt-80">
+                        <div class="v3_grid-item">
+                            <img src="v3/images/tap1.png" alt="Trade Alerts"/>
+                            <div class="v3_text-content">
+                                <h4>Trade Alerts</h4>
+                                <p>Maximize your trading with daily alerts from AkashFT Educators. Get expert Forex, Crypto, Indices, and Commodities insights—delivered to you.</p>
+                            </div>
+                        </div>
+                        <div class="v3_grid-item">
+                            <div class="v3_text-content">
+                                <h4>Live Chart</h4>
+                                <p>Stay updated with our real-time price chart displaying live market data for your trade alert symbols. Monitor price movements instantly to make timely and informed trading decisions.</p>
+                            </div>
+                            <img src="v3/images/tap2.png" alt="Live Chart"/>
+                        </div>
+                        <div class="v3_grid-item">
+                            <img src="v3/images/tap3.png" alt="Trade Providers"/>
+                            <div class="v3_text-content">
+                                <h4>Trade Providers</h4>
+                                <p>Access expert trade setups from our professional providers to enhance your trading accuracy and success.</p>
+                            </div>
+                        </div>
+                        <div class="v3_grid-item">
+                            <div class="v3_text-content">
+                                <h4>Tap To Trade</h4>
+                                <p>Leverage tap-to-trade technology for precise entries and winning setups. Compatible with MetaTrader 4, 5, and TradeLocker.</p>
+                            </div>
+                            <img src="v3/images/tap4.png" alt="Tap To Trade"/>
+                        </div>
+                        <div class="v3_grid-item">
+                            <img src="v3/images/tap5.png" alt="Trade History"/>
+                            <div class="v3_text-content">
+                                <h4>Trade History</h4>
+                                <p>Easily track and review all your past trades with our comprehensive trade history feature. Analyze performance, monitor patterns, and make data-driven decisions to improve your trading strategy.</p>
+                            </div>
+                        </div>
+                        <div class="v3_grid-item">
+                            <div class="v3_text-content">
+                                <h4>Follow Your Provider</h4>
+                                <p>Follow top trade providers to receive real-time signals and boost your trading performance.</p>
+                            </div>
+                            <img src="v3/images/tap6.png" alt="Follow Your Provider"/>
+                        </div>
+                    </div>
+                    <div class="v3_spray-feature-wrapper v3_pt-80">
+                        <div class="v3_single-spray-feature">
+                            <img src="v3/images/icons/feature-1.svg" alt="Tap-to-Trade Icon"/>
+                            <h4>Tap-to-Trade Technology</h4>
+                            <p>Execute trades instantly with just a tap for faster market action.</p>
+                        </div>
+                        <div class="v3_single-spray-feature">
+                            <img src="v3/images/icons/feature-2.svg" alt="Precise Entry Icon"/>
+                            <h4>Precise Entry Execution</h4>
+                            <p>Approve trades quickly to ensure accurate and timely entries.</p>
+                        </div>
+                        <div class="v3_single-spray-feature">
+                            <img src="v3/images/icons/feature-3.svg" alt="Trade Alerts Icon"/>
+                            <h4>Real-Time Trade Alerts</h4>
+                            <p>Receive immediate notifications on promising trade setups.</p>
+                        </div>
+                        <div class="v3_single-spray-feature">
+                            <img src="v3/images/icons/feature-4.svg" alt="User-Friendly Icon"/>
+                            <h4>User-Friendly Interface</h4>
+                            <p>Trade easily with an intuitive, beginner-friendly platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="v3_global-wrapper bg-black">
+                <section class="v3_img-block v3_pt-150 v3-lr-spacing" id="live-sessions">
+                    <div class="v3_container">
+                        <div class="v3_flex-center">
+                            <div class="v3_left-content">
+                                <div class="v3_section-title">Live Sessions</div>
+                                <h3>Daily Live Trading Sessions with Top Educators</h3>
+                                <p>Join daily live sessions with expert educators, get your questions answered, and learn proven strategies across Forex, Crypto, Indices, and Commodities — with replays and multilingual support.</p>
+                            </div>
+                            <div class="v3_right-content v3_bg-transparent">
+                                <img src="v3/images/video-image.png" alt="Live Sessions"/>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="v3_scanners v3_pt-150 v3-pb-120 v3-lr-spacing" id="academy">
+                    <div class="v3_container">
+                        <div class="v3_subpage-section-heading">
+                            <div class="v3_section-title">Trading Academy</div>
+                            <h3 class="v3_title">Learn Forex, Stocks, Crypto, and more with expert-led academy courses</h3>
+                        </div>
+                        <div class="v3_scanners__slider-wrap v3_pt-150 v3_bg-gradient">
+                            <img class="curve-bg" src="v3/images/scanner-bg.png" alt="Background"/>
+                            <div class="section-over-image">
+                                <img src="v3/images/laptop-big.png" alt="Laptop"/>
+                            </div>
+                            <div class="v3_tradingSlider">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/trading1.png" alt="Forex"/>
+                                            <img class="v3_trade-icon" src="v3/images/icons/luxury-yellow.svg" alt="Icon"/>
+                                            <h5>forex</h5>
+                                            <p>Total 135 Courses</p>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/trading2.png" alt="Crypto"/>
+                                            <img class="v3_trade-icon" src="v3/images/icons/icon-gold.svg" alt="Icon"/>
+                                            <h5>crypto</h5>
+                                            <p>Total 135 Courses</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="v3_scanners v3_pt-150 v3-lr-spacing" id="tools">
+                    <div class="v3_container">
+                        <div class="v3_subpage-section-heading">
+                            <div class="v3_section-title">Scanners</div>
+                            <h3 class="v3_title">Access powerful scanners and tools to spot top trading opportunities in real time.</h3>
+                        </div>
+                        <div class="v3_scanners__slider-wrap v3_pt-80">
+                            <div class="v3_scannersSlider">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/02_go.png" alt=""/>
+                                            <h5>Go</h5>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/03_blitz.png" alt=""/>
+                                            <h5>Blitz</h5>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/04_breakout_momentum.png" alt=""/>
+                                            <h5>Breakout Momentum</h5>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/05_pivot_reversal.png" alt=""/>
+                                            <h5>Pivot Reversal</h5>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/06_smart_cash.png" alt=""/>
+                                            <h5>Smart Cash</h5>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div class="v3_slide-card">
+                                            <img class="v3_slide-card-bg" src="v3/images/scanners/01_elite_sniper.png" alt=""/>
+                                            <h5>Elite Sniper</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="v3_scanners v3_pt-150">
+                    <div class="v3_subpage-section-heading v3-lr-spacing">
+                        <div class="v3_section-title">Testimonials</div>
+                        <h3 class="v3_title">What Our Customers Say</h3>
+                    </div>
+                    <div class="v3_testimonials__slider-wrap v3_pt-80">
+                        <div class="swiper testimonial-swiper rtl">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"AkashFT trade alerts are super accurate and fast. They've helped me catch high-quality setups with confidence. I finally feel like I'm trading with an edge."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Carlos M</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"Tap to Trade makes executing trades ridiculously easy. Just one tap and I'm in—no more fumbling with brokers. It saves me time and keeps me from missing entries."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Sarah T</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"The Academy lessons are clear, structured, and powerful. Even as a beginner, I was able to follow and apply concepts. It's the education I wish I had when I started."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>James R</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"Live sessions give me real-time insights I can act on. The educators break down market moves as they happen. It's like having a trading mentor right in my pocket."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Melissa G</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper testimonial-swiper ltr v3_pt-30">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"The trade alerts have changed the way I trade completely. I'm no longer guessing—I'm reacting to smart signals. My results have been more consistent ever since."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Ali K</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"Tap to Trade is by far my favorite feature. Instant execution with no delay or hassle. It's smooth, fast, and works perfectly every time."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Denise B</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"AkashFT Academy gave me the foundation I needed. I've gone from beginner to confident trader in weeks. It's practical, not just theory."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Aaron C</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"I never miss a learning opportunity with live sessions. They're interactive, engaging, and full of value. I look forward to them every week."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Natalie F</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"The alerts come in right when I need them most. It's like having a professional trader guide me daily. Simple, accurate, and incredibly helpful."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Victor D</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="v3_testimonial-card">
+                                        <p>"Everything I need is right here on AkashFT. Signals, training, and execution all in one platform. It's built to help traders succeed."</p>
+                                        <div class="v3_profile-wrap">
+                                            <h5>Emily S</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="v3_company-movement v3_pt-150 v3-lr-spacing">
+                    <div class="v3_container">
+                        <div class="v3_subpage-section-heading">
+                            <div class="v3_section-title">Mobile App</div>
+                            <h3 class="v3_title">Stay connected with the Mobile App.</h3>
+                        </div>
+                        <div class="v3_movement-wrapper v3_pt-80 v3_pb-80">
+                            <div class="v3_movement-content">
+                                <img src="v3/images/phone.png" alt="Mobile App"/>
+                            </div>
+                            <div class="v3_movement-facts">
+                                <div class="v3_single-fact">
+                                    <img src="v3/images/icons/easy-use.svg" alt="Easy to Use"/>
+                                    <div class="v3_fact-text">
+                                        <h4>Easy to Use</h4>
+                                        <p>Navigate the app effortlessly with a clean, intuitive interface.</p>
+                                    </div>
+                                </div>
+                                <div class="v3_single-fact">
+                                    <img src="v3/images/icons/full-access.svg" alt="Full Access"/>
+                                    <div class="v3_fact-text">
+                                        <h4>Full Platform Access</h4>
+                                        <p>Enjoy all tools and features right from your mobile app.</p>
+                                    </div>
+                                </div>
+                                <div class="v3_single-fact">
+                                    <img src="v3/images/icons/quick-access.svg" alt="Quick Access"/>
+                                    <div class="v3_fact-text">
+                                        <h4>Quick Access</h4>
+                                        <p>Log in instantly and manage your trades anytime, anywhere.</p>
+                                    </div>
+                                </div>
+                                <div class="v3_single-fact">
+                                    <img src="v3/images/icons/real-time.svg" alt="Real-Time Notifications"/>
+                                    <div class="v3_fact-text">
+                                        <h4>Real Time Notifications</h4>
+                                        <p>Get instant alerts on new tap to trade and trade alerts</p>
+                                    </div>
+                                </div>
+                                <div class="app-download">
+                                    <a href="/" target="_blank">
+                                        <img src="v3/images/google-play.png" alt="Google Play"/>
+                                    </a>
+                                    <a href="/" target="_blank">
+                                        <img src="v3/images/app-store.png" alt="App Store"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            
+            
+            <footer class="v3_footer v3-lr-spacing">
+                <div class="v3_container">
+                    <div class="v3_footer-wrapper">
+                        <div class="v3_footer-left">
+                            <img src="v3/images/footer-goldLogo.png" alt="AkashFT Footer Logo"/>
+                            <p class="v3_disclaimer mt-4">
+                                <strong>Risk Disclaimer:</strong>
+                                Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.
+                            </p>
+                        </div>
+                        <div class="v3_footer-right">
+                            <div class="v3_footer-column">
+                                <h4>Navigation</h4>
+                                <ul class="flex flex-col gap-2">
+                                    <li><a href="/">Home</a></li>
+                                    <li><a href="/#trade">Tap To Trade</a></li>
+                                    <li><a href="/#live-sessions">Live Sessions</a></li>
+                                    <li><a href="/#academy">Trading Academy</a></li>
+                                    <li><a href="/#tools">Tools</a></li>
+                                    <li><a href="javascript:void(0)">Memberships</a></li>
+                                </ul>
+                            </div>
+                            <div class="v3_footer-column">
+                                <h4>Company</h4>
+                                <ul class="flex flex-col gap-2">
+                                    <li><a href="/forex-disclaimer">Forex Disclaimer</a></li>
+                                    <li><a href="https://mdc-assets.s3.us-east-2.amazonaws.com/AKASHX+COMPLIANCE.pdf" target="_blank">Compliance Guidelines</a></li>
+                                    <li><a href="/trading-challenges">Trading Challenges</a></li>
+                                    <li><a href="/income-disclosure">Income Disclosure</a></li>
+                                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                                </ul>
+                            </div>
+                            <div class="v3_footer-column">
+                                <h4>Connect</h4>
+                                <div class="v3_social-icons">
+                                    <a target="_blank" href="#"><img src="v3/images/icons/facebook.svg" alt="Facebook"/></a>
+                                    <a target="_blank" href="#"><img src="v3/images/icons/instagram.svg" alt="Instagram"/></a>
+                                    <a target="_blank" href="#"><img src="v3/images/icons/telegram.svg" alt="Telegram"/></a>
+                                    <a target="_blank" href="#"><img src="v3/images/icons/youtube.svg" alt="YouTube"/></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-bottom">
+                        <p>Disclaimer: All content and information provided on this website are for educational and informational purposes only, specifically relating to trading in financial markets. They should not be construed as specific investment recommendations, endorsements, or solicitations to buy or sell securities or any other investment instruments. It's emphasized that trading in financial markets carries inherent risks, and potential traders are advised not to invest more than they can afford to lose.</p>
+                        <p>AkashFT does not provide direct broker services, trading services, or hold custody of any investor funds. The Company is also not a licensed investment service provider and does not offer any services that would fall under such categorization. Any references to "trading" or "trader" on our platform should be understood as notional or fictitious trading on demo accounts. This website is operated under the jurisdiction of applicable local laws and regulations. AkashFTchange, LLC assumes no responsibility or liability for any misinterpretation, misuse, or reliance on the information provided on this website. Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <script>
+            // Plan details configuration
+            const planDetails = {};
+let selectedPlan = null;
+
+            // Initialize page
+            document.addEventListener('DOMContentLoaded', function () {
+                // Scanners Section Carousel
+                const scannersSwiper = new Swiper('.v3_scannersSlider', {
+                    loop: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
+                    },
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 3 },
+                    },
+                });
+
+                // Trading Academy Carousel
+                const tradingSwiper = new Swiper('.v3_tradingSlider', {
+                    loop: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
+                    },
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 4 },
+                        1200: { slidesPerView: 5 },
+                    },
+                });
+
+                // Testimonials Section Carousels
+                const testimonialSwiperRTL = new Swiper('.testimonial-swiper.rtl', {
+                    loop: true,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                        reverseDirection: true,
+                    },
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 2 },
+                    },
+                });
+
+                const testimonialSwiperLTR = new Swiper('.testimonial-swiper.ltr', {
+                    loop: true,
+                    autoplay: {
+                        delay: 4000,
+                        disableOnInteraction: false,
+                    },
+                    slidesPerView: 1,
+                    spaceBetween: 20,
+                    breakpoints: {
+                        640: { slidesPerView: 2 },
+                        1024: { slidesPerView: 5 },
+                    },
+                });
+
+                // Load selected plan from sessionStorage
+                const storedPlan = sessionStorage.getItem('cart') ? JSON.parse(sessionStorage.getItem('cart')).plan : null;
+                if (storedPlan && planDetails[storedPlan]) {
+                    selectedPlan = storedPlan;
+                    updateCartDisplay();
+                    const planElement = document.querySelector(`.plan[onclick="selectPlan(this, '${selectedPlan}')"]`);
+                    if (planElement) {
+                        planElement.classList.add('selected');
+                        const continueBtn = document.getElementById('addToCartBtn');
+                        continueBtn.disabled = false;
+                        continueBtn.textContent = `• ADD ${planDetails[selectedPlan].title.toUpperCase()} TO CART`;
+                    }
+                }
+
+                // Modal and button elements
+                const getStartedButtons = document.querySelectorAll('.right-btn, .v3_btn__secondary, .button-shadow, .mobile-get-started-btn');
+                const mainModal = document.getElementById('mainModal');
+                const cartModal = document.querySelector('.cart-modal');
+                const cartIcons = document.querySelectorAll('.cart-icon');
+                const closePlanModalBtn = document.getElementById('closePlanModal');
+                const closeCartModalBtn = document.getElementById('closeCartModal');
+                const detailsOverlay = document.getElementById('detailsOverlay');
+                const addToCartBtn = document.getElementById('addToCartBtn');
+                const newCheckoutBtn = document.getElementById('newCheckoutBtn');
+
+                // Ensure modals start closed
+                if (mainModal) mainModal.style.display = 'none';
+                if (cartModal) cartModal.style.display = 'none';
+                if (detailsOverlay) detailsOverlay.style.display = 'none';
+
+                // Function to close all modals
+                function closeAllModals() {
+                    if (mainModal) mainModal.style.display = 'none';
+                    if (cartModal) cartModal.style.display = 'none';
+                    if (detailsOverlay) detailsOverlay.style.display = 'none';
+                }
+
+                // Get Started buttons redirect directly to checkout/registration page
+                getStartedButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        window.location.href = '/checkout';
+                    });
+                });
+
+                // Cart icon opens cart modal
+                cartIcons.forEach(icon => {
+                    icon.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        closeAllModals();
+                        if (cartModal) cartModal.style.display = 'flex';
+                    });
+                });
+
+                // Close plan modal
+                if (closePlanModalBtn) {
+                    closePlanModalBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        closeAllModals();
+                    });
+                }
+
+                // Close cart modal
+                if (closeCartModalBtn) {
+                    closeCartModalBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        closeAllModals();
+                    });
+                }
+
+                // Close details modal
+                if (detailsOverlay) {
+                    detailsOverlay.addEventListener('click', (e) => {
+                        if (e.target === detailsOverlay) {
+                            closeDetails();
+                        }
+                    });
+                }
+
+                // Add to cart button
+                if (addToCartBtn) {
+                    addToCartBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (selectedPlan) {
+                            sessionStorage.setItem('cart', JSON.stringify({ plan: selectedPlan }));
+                            updateCartDisplay();
+                            closeAllModals();
+                            if (cartModal) cartModal.style.display = 'flex';
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Added to Cart',
+                                text: `${planDetails[selectedPlan].title} has been added to your cart!`,
+                                confirmButtonColor: '#facc15'
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'No Plan Selected',
+                                text: 'Please select a plan first.',
+                                confirmButtonColor: '#facc15'
+                            });
+                        }
+                    });
+                }
+
+                // New checkout button
+                if (newCheckoutBtn) {
+                    newCheckoutBtn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (selectedPlan) {
+                            window.location.href = '/checkout';
+                        } else {
+                            Swal.fire({
+                                icon: 'warning',
+                                title: 'Cart Empty',
+                                text: 'Please add an item to the cart before proceeding to checkout.',
+                                confirmButtonColor: '#facc15'
+                            });
+                        }
+                    });
+                }
+
+                // Mobile navigation toggle
+                const hamburgerMenu = document.getElementById('hamburger-menu');
+                const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+                const body = document.body;
+
+                if (hamburgerMenu && mobileNavOverlay) {
+                    hamburgerMenu.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        hamburgerMenu.classList.toggle('active');
+                        mobileNavOverlay.classList.toggle('active');
+                        body.style.overflow = mobileNavOverlay.classList.contains('active') ? 'hidden' : 'auto';
+                    });
+
+                    mobileNavOverlay.addEventListener('click', function(e) {
+                        if (e.target === mobileNavOverlay) {
+                            hamburgerMenu.classList.remove('active');
+                            mobileNavOverlay.classList.remove('active');
+                            body.style.overflow = 'auto';
+                        }
+                    });
+
+                    const mobileNavLinks = mobileNavOverlay.querySelectorAll('.mobile-nav-link');
+                    mobileNavLinks.forEach(link => {
+                        link.addEventListener('click', function() {
+                            hamburgerMenu.classList.remove('active');
+                            mobileNavOverlay.classList.remove('active');
+                            body.style.overflow = 'auto';
+                        });
+                    });
+                }
+            });
+
+            function selectPlan() { /* plan modal removed */ }
+
+            function openDetails() { /* plan modal removed */ }
+
+            function closeDetails() { /* plan modal removed */ }
+
+            function updateCartDisplay() { /* cart removed */ }
+        </script>
+        <script id="__NEXT_DATA__" type="application/json">
+            {
+                "props": {
+                    "pageProps": {}
+                },
+                "page": "/",
+                "query": {},
+                "buildId": "261cfbef0c536787ab01a5cddd4ddb867db3e140",
+                "nextExport": true,
+                "autoExport": true,
+                "isFallback": false
+            }
+        </script>
+
+        <!--  -->
+        <!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = 'd13824cfd6a4a9640bf64a8eac6baf21d1b64996';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript> Powered by <a href=“https://www.smartsupp.com” target=“_blank”>Smartsupp</a></noscript>
+
+        <!--  -->
+        <script src="_next/static/chunks/main-c3046b34bf32970c4871.js" async=""></script>
+        <script src="_next/static/chunks/webpack-97ee428d5ed314422498.js" async=""></script>
+        <script src="_next/static/chunks/framework.18d558d2b4c8a3aacdb2.js" async=""></script>
+        <script src="_next/static/chunks/99b4e000.c5c78fc6aa82530ec5d7.js" async=""></script>
+        <script src="_next/static/chunks/commons.1a2f0beb68dde63ffc95.js" async=""></script>
+        <script src="_next/static/chunks/bda67a701e81d321d21121d2a3aa75751812206b.b39e4e79949dc0971ec5.js" async=""></script>
+        <script src="_next/static/chunks/styles.e722d27ed0312f91b06b.js" async=""></script>
+        <script src="_next/static/chunks/pages/_app-b701e4ec73f42b17b6ce.js" async=""></script>
+        <script src="_next/static/chunks/252f366e.adfc61d9d6639236f16b.js" async=""></script>
+        <script src="_next/static/chunks/1bfc9850.bf7dab372c58d75cfb60.js" async=""></script>
+        <script src="_next/static/chunks/0c428ae2.9d5d32ec6366289a5347.js" async=""></script>
+        <script src="_next/static/chunks/d7eeaac4.1f2c6e7793a86efbc06e.js" async=""></script>
+        <script src="_next/static/chunks/e7cb5cc3.cd6d586ce09049942c9e.js" async=""></script>
+        <script src="_next/static/chunks/75fc9c18.1ab15776d0aba06a30e0.js" async=""></script>
+        <script src="_next/static/chunks/621227271c38d38d250eb42584f47fc6b0984f03.09f7b7b2f503907c811d.js" async=""></script>
+        <script src="_next/static/chunks/997c21c6168a7ce6d104ee1cdfe77bfeed6a8ff7.8b8ec6aaade120bb8291.js" async=""></script>
+        <script src="_next/static/chunks/238de9e4393745a1149717717f00b0bf7220463f.df3018d32db5077dca23.js" async=""></script>
+        <script src="_next/static/chunks/pages/index-56321ca24cc2e571bf74.js" async=""></script>
+        <script src="_next/static/261cfbef0c536787ab01a15cddd4ddb867db3e140/_buildManifest.js" async=""></script>
+        <script src="_next/static/261cfbef0c536787ab01a15cddd4ddb867db3e140/_ssgManifest.js" async=""></script>
+    </div>
+<%- include('partials/translator') %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var langSelect = document.querySelector('.language-select');
+  if (langSelect) {
+    langSelect.addEventListener('change', function() {
+      var lang = this.value;
+      if (lang) {
+        // Set Google Translate cookie and reload
+        var domain = window.location.hostname;
+        document.cookie = "googtrans=/en/" + lang + "; path=/; domain=" + domain;
+        document.cookie = "googtrans=/en/" + lang + "; path=/";
+        // Also try to trigger the widget if present
+        var select = document.querySelector('.goog-te-combo');
+        if (select) {
+          select.value = lang;
+          select.dispatchEvent(new Event('change'));
+        } else {
+          location.reload();
+        }
+      } else {
+        // Reset
+        document.cookie = "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+        location.reload();
+      }
+    });
+  }
+});
+</script>
+
+</body>
+</html>

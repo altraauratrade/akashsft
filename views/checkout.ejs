@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.png"/>
+    <link rel="stylesheet" href="css/aos.css"/>
+    <link rel="stylesheet" href="css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link rel="stylesheet" href="css/cartModal.css"/>
+    <link rel="stylesheet" href="css/planModal.css"/>
+    <link rel="stylesheet" href="css/checkout.css"/>
+    <link rel="stylesheet" href="fonts/stylesheet.css"/>
+    <link rel="stylesheet" href="assets/css/global.css"/>
+    <link rel="stylesheet" href="assets/dist/output.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="v3/css/common.css"/>
+    <link rel="stylesheet" href="v3/css/style.css"/>
+    <link rel="stylesheet" href="v3/css/custom.css"/>
+    <title>AkashFT | Checkout</title>
+    <meta name="author" content="AkashFT"/>
+    <meta name="keywords" content="AkashFT | Checkout"/>
+    <meta name="description" content="Complete your AkashFT membership purchase."/>
+    <meta property="og:title" content="AkashFT | Checkout"/>
+    <meta property="og:description" content="Complete your AkashFT membership purchase."/>
+    <meta property="og:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:creator" content="AkashFT"/>
+    <meta name="twitter:title" content="AkashFT | Checkout"/>
+    <meta name="twitter:site" content="@AkashFT"/>
+    <meta name="twitter:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+    <style>
+        /* Existing styles remain unchanged */
+        .country-select, .language-select {
+            background-color: #333;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            padding: 5px;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .language-select {
+            max-height: 300px;
+            overflow-y: auto;
+            display: block;
+        }
+        /* Mobile Navigation Styles */
+        @media (max-width: 1023px) {
+            .mobile-nav-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 999;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-nav-overlay.active {
+                transform: translateX(0);
+            }
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 2rem;
+            }
+            .mobile-nav-link {
+                color: white;
+                font-size: 1.1rem;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+            }
+            .mobile-nav-link:hover {
+                color: #facc15;
+                background: rgba(255, 255, 255, 0.1);
+            }
+            .mobile-nav-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 2rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            .mobile-login-btn {
+                background: transparent;
+                color: white;
+                border: 1px solid #facc15;
+                padding: 1rem 2rem;
+                border-radius: 9999px;
+                font-weight: 600;
+                text-align: center;
+                transition: all 0.2s ease;
+            }
+            .mobile-login-btn:hover {
+                background: #facc15;
+                color: #000;
+            }
+            .mobile-get-started-btn {
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                padding: 1rem 2rem;
+                border-radius: 9999px;
+                font-weight: 600;
+                text-align: center;
+                box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+                transition: all 0.2s ease;
+            }
+            .mobile-get-started-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(250, 204, 21, 0.6);
+            }
+            .mobile-cart-icon {
+                position: fixed;
+                top: 1rem;
+                right: 1rem;
+                z-index: 1000;
+                background: rgba(0, 0, 0, 0.8);
+                padding: 0.5rem;
+                border-radius: 50%;
+                backdrop-filter: blur(10px);
+            }
+            .hamburger-menu {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                cursor: pointer;
+                z-index: 1001;
+            }
+            .hamburger-line {
+                width: 25px;
+                height: 3px;
+                background: white;
+                border-radius: 2px;
+                transition: all 0.3s ease;
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(1) {
+                transform: rotate(45deg) translate(6px, 6px);
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger-menu.active .hamburger-line:nth-child(3) {
+                transform: rotate(-45deg) translate(6px, -6px);
+            }
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .overlay.active {
+                display: flex;
+            }
+            .modal {
+                background: white;
+                border-radius: 12px;
+                padding: 2rem;
+                max-width: 500px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                animation: modalSlideIn 0.3s ease-out;
+            }
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px) scale(0.95);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+            .close-btn {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                background: none;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                color: #666;
+                transition: color 0.2s ease;
+            }
+            .close-btn:hover {
+                color: #facc15;
+            }
+            .cart-modal {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: none;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+            .cart-modal.active {
+                display: flex;
+            }
+            @media (max-width: 1023px) {
+                .cart-modal {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                .cart-items, .order-summary {
+                    max-width: 90%;
+                    margin: 0.5rem;
+                }
+            }
+            @media (min-width: 1024px) {
+                .cart-modal {
+                    flex-direction: row;
+                    gap: 2rem;
+                }
+                .cart-items {
+                    flex: 2;
+                    max-width: 60%;
+                }
+                .order-summary {
+                    flex: 1;
+                    max-width: 35%;
+                }
+            }
+            .cart-items, .order-summary {
+                background: white;
+                border-radius: 12px;
+                padding: 2rem;
+                max-width: 400px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                margin: 1rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            .button {
+                width: 100%;
+                background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+                color: #000;
+                border: none;
+                padding: 1rem;
+                border-radius: 8px;
+                font-weight: bold;
+                cursor: pointer;
+                margin: 0.5rem 0;
+                transition: all 0.3s ease;
+            }
+            .button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+            }
+            .cart-empty {
+                text-align: center;
+                padding: 2rem;
+                color: #666;
+            }
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                margin: 1rem 0;
+                font-size: 1.1rem;
+            }
+            .summary-line span:first-child {
+                font-weight: 500;
+            }
+            .summary-line span:last-child {
+                font-weight: bold;
+                color: #facc15;
+            }
+        }
+        @media (min-width: 1024px) {
+            .mobile-nav-overlay,
+            .hamburger-menu,
+            .mobile-cart-icon {
+                display: none !important;
+            }
+        }
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: calc(100vh - 200px);
+            box-sizing: border-box;
+        }
+        @media (min-width: 1024px) {
+            .page-container {
+                margin-top: 140px;
+                padding: 3rem 2rem;
+                max-width: 1000px;
+            }
+        }
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .page-container {
+                margin-top: 130px;
+                padding: 2.5rem 1.5rem;
+                max-width: 900px;
+            }
+        }
+        @media (max-width: 767px) {
+            .page-container {
+                margin-top: 120px;
+                padding: 2rem 1rem;
+                max-width: 100%;
+            }
+        }
+        .checkout-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        .checkout-section {
+            flex: 2;
+            max-width: 600px;
+        }
+        .side-cart {
+            flex: 1;
+            max-width: 400px;
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .main-content {
+            display: none;
+        }
+        .main-content.active {
+            display: block;
+        }
+        .step-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .step-point {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .step-point.active {
+            background: #facc15;
+            color: #000;
+        }
+        .step-line {
+            flex-grow: 1;
+            height: 4px;
+            background: #e5e7eb;
+        }
+        .step-line.active {
+            background: #facc15;
+        }
+        .step-label {
+            position: absolute;
+            top: 40px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .checkout-form input, .checkout-form select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+        }
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #333;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+        .billing-checkbox {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .confirm-box {
+            margin-bottom: 1rem;
+        }
+        .errorWrapper {
+            color: red;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body style="overflow: visible; position: relative; min-height: 100%; top: 0px;" data-aos-easing="ease" data-aos-duration="400" data-aos-delay="0">
+<div id="__next">
+    <header class="fixed top-0 w-full z-20 transition-all duration-150">
+        <div class="w-full relative">
+            <div class="relative z-10 flex items-center justify-center h-full px-4 md:px-16 py-[2px] font-onest-regular font-bold text-sm leading-medium_0 text-white bg-gradient-to-b from-black to-black/80">
+                <div class="relative z-50 flex items-center h-full justify-between w-full max-w-[1440px]">
+                    <div>
+                        <div class="ant-dropdown-trigger currency-cont" style="display:flex;align-items:center">
+                            <div class="country-flag__Wrapper-sc-j9sh7q-0 JHSUU">
+                                <div class="container">
+                                    <select class="country-select" name="country">
+                                        <option value="">Select Country</option>
+                                        <option value="AF">Afghanistan</option>
+                                        <option value="AL">Albania</option>
+                                        <!-- Add all countries as per your original code -->
+                                        <option value="US">United States</option>
+                                        <option value="ZW">Zimbabwe</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="others-container max-md:hidden"></div>
+                    <div class="relative">
+                        <select class="language-select" name="language">
+                            <option value="">Select Language</option>
+                            <option value="af">Afrikaans</option>
+                            <option value="sq">Albanian</option>
+                            <option value="am">Amharic</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hy">Armenian</option>
+                            <option value="az">Azerbaijani</option>
+                            <option value="eu">Basque</option>
+                            <option value="be">Belarusian</option>
+                            <option value="bn">Bengali</option>
+                            <option value="bs">Bosnian</option>
+                            <option value="bg">Bulgarian</option>
+                            <option value="ca">Catalan</option>
+                            <option value="ceb">Cebuano</option>
+                            <option value="ny">Chichewa</option>
+                            <option value="zh-CN">Chinese (Simplified)</option>
+                            <option value="zh-TW">Chinese (Traditional)</option>
+                            <option value="co">Corsican</option>
+                            <option value="hr">Croatian</option>
+                            <option value="cs">Czech</option>
+                            <option value="da">Danish</option>
+                            <option value="nl">Dutch</option>
+                            <option value="en">English</option>
+                            <option value="eo">Esperanto</option>
+                            <option value="et">Estonian</option>
+                            <option value="tl">Filipino</option>
+                            <option value="fi">Finnish</option>
+                            <option value="fr">French</option>
+                            <option value="fy">Frisian</option>
+                            <option value="gl">Galician</option>
+                            <option value="ka">Georgian</option>
+                            <option value="de">German</option>
+                            <option value="el">Greek</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="ht">Haitian Creole</option>
+                            <option value="ha">Hausa</option>
+                            <option value="haw">Hawaiian</option>
+                            <option value="iw">Hebrew</option>
+                            <option value="hi">Hindi</option>
+                            <option value="hmn">Hmong</option>
+                            <option value="hu">Hungarian</option>
+                            <option value="is">Icelandic</option>
+                            <option value="ig">Igbo</option>
+                            <option value="id">Indonesian</option>
+                            <option value="ga">Irish</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="jw">Javanese</option>
+                            <option value="kn">Kannada</option>
+                            <option value="kk">Kazakh</option>
+                            <option value="km">Khmer</option>
+                            <option value="rw">Kinyarwanda</option>
+                            <option value="ko">Korean</option>
+                            <option value="ku">Kurdish (Kurmanji)</option>
+                            <option value="ky">Kyrgyz</option>
+                            <option value="lo">Lao</option>
+                            <option value="la">Latin</option>
+                            <option value="lv">Latvian</option>
+                            <option value="lt">Lithuanian</option>
+                            <option value="lb">Luxembourgish</option>
+                            <option value="mk">Macedonian</option>
+                            <option value="mg">Malagasy</option>
+                            <option value="ms">Malay</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="mt">Maltese</option>
+                            <option value="mi">Maori</option>
+                            <option value="mr">Marathi</option>
+                            <option value="mn">Mongolian</option>
+                            <option value="my">Myanmar (Burmese)</option>
+                            <option value="ne">Nepali</option>
+                            <option value="no">Norwegian</option>
+                            <option value="or">Odia (Oriya)</option>
+                            <option value="ps">Pashto</option>
+                            <option value="fa">Persian</option>
+                            <option value="pl">Polish</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="ro">Romanian</option>
+                            <option value="ru">Russian</option>
+                            <option value="sm">Samoan</option>
+                            <option value="gd">Scots Gaelic</option>
+                            <option value="sr">Serbian</option>
+                            <option value="st">Sesotho</option>
+                            <option value="sn">Shona</option>
+                            <option value="sd">Sindhi</option>
+                            <option value="si">Sinhala</option>
+                            <option value="sk">Slovak</option>
+                            <option value="sl">Slovenian</option>
+                            <option value="so">Somali</option>
+                            <option value="es">Spanish</option>
+                            <option value="su">Sundanese</option>
+                            <option value="sw">Swahili</option>
+                            <option value="sv">Swedish</option>
+                            <option value="tg">Tajik</option>
+                            <option value="ta">Tamil</option>
+                            <option value="tt">Tatar</option>
+                            <option value="te">Telugu</option>
+                            <option value="th">Thai</option>
+                            <option value="tr">Turkish</option>
+                            <option value="tk">Turkmen</option>
+                            <option value="uk">Ukrainian</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ug">Uyghur</option>
+                            <option value="uz">Uzbek</option>
+                            <option value="vi">Vietnamese</option>
+                            <option value="cy">Welsh</option>
+                            <option value="xh">Xhosa</option>
+                            <option value="yi">Yiddish</option>
+                            <option value="yo">Yoruba</option>
+                            <option value="zu">Zulu</option>
+</select>
+                    </div>
+                </div>
+            </div>
+            <input type="checkbox" id="nav-toggle" class="hidden peer"/>
+            <nav class="flex justify-center w-full h-24 bg-gradient-to-b from-black/80 to-transparent px-4 md:px-16">
+                <div class="flex flex-row justify-between items-center w-full max-w-[1440px] cursor-pointer">
+                    <img src="assets/img/footer/goldLogo.png" alt="logo" class="w-auto h-12"/>
+                    <div class="lg:hidden hamburger-menu" id="hamburger-menu">
+                        <div class="hamburger-line"></div>
+                        <div class="hamburger-line"></div>
+                        <div class="hamburger-line"></div>
+                    </div>
+                    <div class="hidden lg:block">
+                        <div id="mobile-menu" class="flex flex-row justify-center items-center lg:gap-3 min-[1111px]:gap-12 font-onest-regular leading-medium_1 text-white lg:bg-transparent lg:backdrop-blur-none">
+                            <a href="/#trade" class="text-[16px] hover:text-yellow-400 transition-colors">Trade</a>
+                            <a href="/#live-sessions" class="text-[16px] hover:text-yellow-400 transition-colors">Live Sessions</a>
+                            <a href="/#academy" class="text-[16px] hover:text-yellow-400 transition-colors">Academy</a>
+                            <a href="/#tools" class="text-[16px] hover:text-yellow-400 transition-colors">Tools</a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:flex flex-row items-center justify-center lg:gap-1 min-[1111px]:gap-4">
+                        <div class="v3_links v3_flex-center">
+                            <a href="/login" target="_blank">Login</a>
+                            <a href="/checkout" class="right-btn">Get Started</a>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </nav>
+            <div class="mobile-nav-overlay lg:hidden" id="mobile-nav-overlay">
+                <div class="mobile-nav-links">
+                    <a href="/#trade" class="mobile-nav-link">Trade</a>
+                    <a href="/#live-sessions" class="mobile-nav-link">Live Sessions</a>
+                    <a href="/#academy" class="mobile-nav-link">Academy</a>
+                    <a href="/#tools" class="mobile-nav-link">Tools</a>
+                </div>
+                <div class="mobile-nav-buttons">
+                    <a href="/login" class="mobile-login-btn">LOGIN</a>
+                    <button class="mobile-get-started-btn right-btn">Get Started Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="checkout-wrapper bg-[#ffffff] page-container">
+        <div class="left-section checkout-section">
+            <!-- Customer Registration (direct - no type selection or billing) -->
+            <div class="main-content registration-section active">
+                <h2>Registration</h2>
+                <div class="step-bar">
+                    <div class="step-point active">
+                        <div class="step-label">User Information</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-point">
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                <div class="check-steps-details">
+                    <div class="checkout-form">
+                        <h4 class="checkout-title">User Information</h4>
+                        <form id="registrationForm" method="POST" action="/signup">
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>First Name*</label>
+                                    <input type="text" class="ant-input" name="firstname" required>
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <label>Last Name*</label>
+                                    <input type="text" class="ant-input" name="lastname" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>Email*</label>
+                                    <input type="email" class="ant-input" name="email" required>
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <label>Phone*</label>
+                                    <input type="tel" class="ant-input" name="tel" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>Username*</label>
+                                    <input type="text" class="ant-input" name="username" required>
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <label>Date of Birth (YYYY-MM-DD)*</label>
+                                    <input type="date" class="ant-input" name="dob" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>State/Province*</label>
+                                    <input type="text" class="ant-input" name="state" required>
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <label>Country*</label>
+                                    <select class="ant-select" name="country" required>
+                                       <option value="">Select Country</option>
+<option value="AF">Afghanistan</option>
+<option value="AL">Albania</option>
+<option value="DZ">Algeria</option>
+<option value="AS">American Samoa</option>
+<option value="AD">Andorra</option>
+<option value="AO">Angola</option>
+<option value="AI">Anguilla</option>
+<option value="AQ">Antarctica</option>
+<option value="AG">Antigua and Barbuda</option>
+<option value="AR">Argentina</option>
+<option value="AM">Armenia</option>
+<option value="AW">Aruba</option>
+<option value="AU">Australia</option>
+<option value="AT">Austria</option>
+<option value="AZ">Azerbaijan</option>
+<option value="BS">Bahamas</option>
+<option value="BH">Bahrain</option>
+<option value="BD">Bangladesh</option>
+<option value="BB">Barbados</option>
+<option value="BY">Belarus</option>
+<option value="BE">Belgium</option>
+<option value="BZ">Belize</option>
+<option value="BJ">Benin</option>
+<option value="BM">Bermuda</option>
+<option value="BT">Bhutan</option>
+<option value="BO">Bolivia</option>
+<option value="BA">Bosnia and Herzegovina</option>
+<option value="BW">Botswana</option>
+<option value="BV">Bouvet Island</option>
+<option value="BR">Brazil</option>
+<option value="IO">British Indian Ocean Territory</option>
+<option value="BN">Brunei Darussalam</option>
+<option value="BG">Bulgaria</option>
+<option value="BF">Burkina Faso</option>
+<option value="BI">Burundi</option>
+<option value="KH">Cambodia</option>
+<option value="CM">Cameroon</option>
+<option value="CA">Canada</option>
+<option value="CV">Cape Verde</option>
+<option value="KY">Cayman Islands</option>
+<option value="CF">Central African Republic</option>
+<option value="TD">Chad</option>
+<option value="CL">Chile</option>
+<option value="CN">China</option>
+<option value="CX">Christmas Island</option>
+<option value="CC">Cocos (Keeling) Islands</option>
+<option value="CO">Colombia</option>
+<option value="KM">Comoros</option>
+<option value="CG">Congo</option>
+<option value="CD">Congo, the Democratic Republic of the</option>
+<option value="CK">Cook Islands</option>
+<option value="CR">Costa Rica</option>
+<option value="CI">Cote D'Ivoire</option>
+<option value="HR">Croatia</option>
+<option value="CU">Cuba</option>
+<option value="CY">Cyprus</option>
+<option value="CZ">Czech Republic</option>
+<option value="DK">Denmark</option>
+<option value="DJ">Djibouti</option>
+<option value="DM">Dominica</option>
+<option value="DO">Dominican Republic</option>
+<option value="EC">Ecuador</option>
+<option value="EG">Egypt</option>
+<option value="SV">El Salvador</option>
+<option value="GQ">Equatorial Guinea</option>
+<option value="ER">Eritrea</option>
+<option value="EE">Estonia</option>
+<option value="ET">Ethiopia</option>
+<option value="FK">Falkland Islands (Malvinas)</option>
+<option value="FO">Faroe Islands</option>
+<option value="FJ">Fiji</option>
+<option value="FI">Finland</option>
+<option value="FR">France</option>
+<option value="GF">French Guiana</option>
+<option value="PF">French Polynesia</option>
+<option value="TF">French Southern Territories</option>
+<option value="GA">Gabon</option>
+<option value="GM">Gambia</option>
+<option value="GE">Georgia</option>
+<option value="DE">Germany</option>
+<option value="GH">Ghana</option>
+<option value="GI">Gibraltar</option>
+<option value="GR">Greece</option>
+<option value="GL">Greenland</option>
+<option value="GD">Grenada</option>
+<option value="GP">Guadeloupe</option>
+<option value="GU">Guam</option>
+<option value="GT">Guatemala</option>
+<option value="GG">Guernsey</option>
+<option value="GN">Guinea</option>
+<option value="GW">Guinea-Bissau</option>
+<option value="GY">Guyana</option>
+<option value="HT">Haiti</option>
+<option value="HM">Heard Island and McDonald Islands</option>
+<option value="VA">Holy See (Vatican City State)</option>
+<option value="HN">Honduras</option>
+<option value="HK">Hong Kong</option>
+<option value="HU">Hungary</option>
+<option value="IS">Iceland</option>
+<option value="IN">India</option>
+<option value="ID">Indonesia</option>
+<option value="IR">Iran, Islamic Republic of</option>
+<option value="IQ">Iraq</option>
+<option value="IE">Ireland</option>
+<option value="IM">Isle of Man</option>
+<option value="IL">Israel</option>
+<option value="IT">Italy</option>
+<option value="JM">Jamaica</option>
+<option value="JP">Japan</option>
+<option value="JE">Jersey</option>
+<option value="JO">Jordan</option>
+<option value="KZ">Kazakhstan</option>
+<option value="KE">Kenya</option>
+<option value="KI">Kiribati</option>
+<option value="KP">Korea, Democratic People's Republic of</option>
+<option value="KR">Korea, Republic of</option>
+<option value="KW">Kuwait</option>
+<option value="KG">Kyrgyzstan</option>
+<option value="LA">Lao People's Democratic Republic</option>
+<option value="LV">Latvia</option>
+<option value="LB">Lebanon</option>
+<option value="LS">Lesotho</option>
+<option value="LR">Liberia</option>
+<option value="LY">Libyan Arab Jamahiriya</option>
+<option value="LI">Liechtenstein</option>
+<option value="LT">Lithuania</option>
+<option value="LU">Luxembourg</option>
+<option value="MO">Macao</option>
+<option value="MK">Macedonia, the Former Yugoslav Republic of</option>
+<option value="MG">Madagascar</option>
+<option value="MW">Malawi</option>
+<option value="MY">Malaysia</option>
+<option value="MV">Maldives</option>
+<option value="ML">Mali</option>
+<option value="MT">Malta</option>
+<option value="MH">Marshall Islands</option>
+<option value="MQ">Martinique</option>
+<option value="MR">Mauritania</option>
+<option value="MU">Mauritius</option>
+<option value="YT">Mayotte</option>
+<option value="MX">Mexico</option>
+<option value="FM">Micronesia, Federated States of</option>
+<option value="MD">Moldova, Republic of</option>
+<option value="MC">Monaco</option>
+<option value="MN">Mongolia</option>
+<option value="ME">Montenegro</option>
+<option value="MS">Montserrat</option>
+<option value="MA">Morocco</option>
+<option value="MZ">Mozambique</option>
+<option value="MM">Myanmar</option>
+<option value="NA">Namibia</option>
+<option value="NR">Nauru</option>
+<option value="NP">Nepal</option>
+<option value="NL">Netherlands</option>
+<option value="AN">Netherlands Antilles</option>
+<option value="NC">New Caledonia</option>
+<option value="NZ">New Zealand</option>
+<option value="NI">Nicaragua</option>
+<option value="NE">Niger</option>
+<option value="NG">Nigeria</option>
+<option value="NU">Niue</option>
+<option value="NF">Norfolk Island</option>
+<option value="MP">Northern Mariana Islands</option>
+<option value="NO">Norway</option>
+<option value="OM">Oman</option>
+<option value="PK">Pakistan</option>
+<option value="PW">Palau</option>
+<option value="PS">Palestinian Territory, Occupied</option>
+<option value="PA">Panama</option>
+<option value="PG">Papua New Guinea</option>
+<option value="PY">Paraguay</option>
+<option value="PE">Peru</option>
+<option value="PH">Philippines</option>
+<option value="PN">Pitcairn</option>
+<option value="PL">Poland</option>
+<option value="PT">Portugal</option>
+<option value="PR">Puerto Rico</option>
+<option value="QA">Qatar</option>
+<option value="RE">Reunion</option>
+<option value="RO">Romania</option>
+<option value="RU">Russian Federation</option>
+<option value="RW">Rwanda</option>
+<option value="BL">Saint Barthelemy</option>
+<option value="SH">Saint Helena</option>
+<option value="KN">Saint Kitts and Nevis</option>
+<option value="LC">Saint Lucia</option>
+<option value="MF">Saint Martin</option>
+<option value="PM">Saint Pierre and Miquelon</option>
+<option value="VC">Saint Vincent and the Grenadines</option>
+<option value="WS">Samoa</option>
+<option value="SM">San Marino</option>
+<option value="ST">Sao Tome and Principe</option>
+<option value="SA">Saudi Arabia</option>
+<option value="SN">Senegal</option>
+<option value="RS">Serbia</option>
+<option value="SC">Seychelles</option>
+<option value="SL">Sierra Leone</option>
+<option value="SG">Singapore</option>
+<option value="SK">Slovakia</option>
+<option value="SI">Slovenia</option>
+<option value="SB">Solomon Islands</option>
+<option value="SO">Somalia</option>
+<option value="ZA">South Africa</option>
+<option value="GS">South Georgia and the South Sandwich Islands</option>
+<option value="ES">Spain</option>
+<option value="LK">Sri Lanka</option>
+<option value="SD">Sudan</option>
+<option value="SR">Suriname</option>
+<option value="SJ">Svalbard and Jan Mayen</option>
+<option value="SZ">Swaziland</option>
+<option value="SE">Sweden</option>
+<option value="CH">Switzerland</option>
+<option value="SY">Syrian Arab Republic</option>
+<option value="TW">Taiwan, Province of China</option>
+<option value="TJ">Tajikistan</option>
+<option value="TZ">Tanzania, United Republic of</option>
+<option value="TH">Thailand</option>
+<option value="TL">Timor-Leste</option>
+<option value="TG">Togo</option>
+<option value="TK">Tokelau</option>
+<option value="TO">Tonga</option>
+<option value="TT">Trinidad and Tobago</option>
+<option value="TN">Tunisia</option>
+<option value="TR">Turkey</option>
+<option value="TM">Turkmenistan</option>
+<option value="TC">Turks and Caicos Islands</option>
+<option value="TV">Tuvalu</option>
+<option value="UG">Uganda</option>
+<option value="UA">Ukraine</option>
+<option value="AE">United Arab Emirates</option>
+<option value="GB">United Kingdom</option>
+<option value="US">United States</option>
+<option value="UM">United States Minor Outlying Islands</option>
+<option value="UY">Uruguay</option>
+<option value="UZ">Uzbekistan</option>
+<option value="VU">Vanuatu</option>
+<option value="VE">Venezuela</option>
+<option value="VN">Viet Nam</option>
+<option value="VG">Virgin Islands, British</option>
+<option value="VI">Virgin Islands, U.S.</option>
+<option value="WF">Wallis and Futuna</option>
+<option value="EH">Western Sahara</option>
+<option value="YE">Yemen</option>
+<option value="ZM">Zambia</option>
+<option value="ZW">Zimbabwe</option>
+                                        <!-- Add other countries -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>Password*</label>
+                                    <input type="password" class="ant-input" name="password" required>
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <label>Confirm Password*</label>
+                                    <input type="password" class="ant-input" name="confirmPassword" required>
+                                </div>
+                            </div>
+                            <div class="row action-row">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary back-btn">Back</button>
+                                    <button type="submit" class="btn btn-primary">Continue</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Information -->
+            <div class="main-content payment-section">
+                <h2>Payment Information</h2>
+                <div class="step-bar">
+                    <div class="step-point active">
+                        <div class="step-label">User Information</div>
+                    </div>
+                    <div class="step-line active"></div>
+                    <div class="step-point active">
+                        <div class="step-label">Billing</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-point">
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                <div class="check-steps-details">
+                    <div class="checkout-form">
+                        <h4 class="checkout-title">Payment Information</h4>
+                        <form id="paymentForm">
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>Payment Type</label>
+                                    <select class="ant-select" name="payType" required>
+                                        <option value="">Select Payment Type</option>
+                                        <option value="btc">Bitcoin (BTC)</option>
+                                        <option value="eth">Ethereum (ETH)</option>
+                                        <option value="usdt">USDT (ERC20)</option>
+                                        <option value="cashapp">CashApp</option>
+                                        <option value="paypal">PayPal</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 no-padding">
+                                    <label>Promo Code</label>
+                                    <input type="text" class="ant-input" name="promoCode">
+                                </div>
+                                <div class="col-sm-6 no-padding">
+                                    <button type="button" class="btn btn-primary apply-promo">Apply</button>
+                                </div>
+                            </div>
+                            <div class="row agreement">
+                                <div class="col-sm-12">
+                                    <label class="billing-checkbox">
+                                        <input type="checkbox" class="ant-checkbox-input" required>
+                                        <span>I agree and understand that I'm using cryptocurrencies to pay for my Akashx order. Cryptocurrency payments are non-refundable due to the fluctuation and risk associated. Akashx is not responsible for any gains or losses that occurs with the use of cryptocurrencies.</span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="billing-checkbox">
+                                        <input type="checkbox" class="ant-checkbox-input" required>
+                                        <span>I understand that I have been referred to Akashx by <strong>Gina Herr, #821358065</strong></span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="billing-checkbox">
+                                        <input type="checkbox" class="ant-checkbox-input" required>
+                                        <span>I understand that I will be charged <strong id="paymentPlanPrice">$0.00</strong> for my subscription purchases exclude shipping price and tax.</span>
+                                    </label>
+                                </div>
+                                <div class="col-sm-12">
+                                    <label class="billing-checkbox">
+                                        <input type="checkbox" class="ant-checkbox-input" required>
+                                        <span>I certify that I have read and agree to the <strong><a class="policy-hyperlink" href="https://d2511r1bjh2ay3.cloudfront.net/tool/u9wkeUdYNSmcfg787jLYgcQutVlT3KaXGJfHZ4iA.pdf" target="_blank">Akashx Policies & Procedures</a></strong>.</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row action-row">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <button type="button" class="btn btn-secondary back-btn">Back</button>
+                                    <button type="submit" class="btn btn-primary">Complete Purchase</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Completion -->
+            <div class="main-content completion-section">
+                <h2>Registration Complete</h2>
+                <div class="step-bar">
+                    <div class="step-point active">
+                        <div class="step-label">User Information</div>
+                    </div>
+                    <div class="step-line active"></div>
+                    <div class="step-point active">
+                        <div class="step-label">Confirmation</div>
+                    </div>
+                </div>
+                <div class="wrapper order-completion">
+                    <div class="d-flex flex-column align-items-center">
+                        <span role="img" aria-label="issues-close" class="anticon anticon-issues-close confirmed-icon">
+                            <svg viewBox="64 64 896 896" focusable="false" data-icon="issues-close" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                <path d="M464 688a48 48 0 1096 0 48 48 0 10-96 0zm72-112c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48zm400-188h-59.3c-2.6 0-5 1.2-6.5 3.3L763.7 538.1l-49.9-68.8a7.92 7.92 0 00-6.5-3.3H648c-6.5 0-10.3 7.4-6.5 12.7l109.2 150.7a16.1 16.1 0 0026 0l165.8-228.7c3.8-5.3 0-12.7-6.5-12.7zm-44 306h-64.2c-5.5 0-10.6 2.9-13.6 7.5a352.2 352.2 0 01-49.8 62.2A355.92 355.92 0 01651.1 840a355 355 0 01-138.7 27.9c-48.1 0-94.8-9.4-138.7-27.9a355.92 355.92 0 01-113.3-76.3A353.06 353.06 0 01184 650.5c-18.6-43.8-28-90.5-28-138.5s9.4-94.7 28-138.5c17.9-42.4 43.6-80.5 76.4-113.2 32.8-32.7 70.9-58.4 113.3-76.3a355 355 0 01138.7-27.9c48.1 0 94.8 9.4 138.7 27.9 42.4 17.9 80.5 43.6 113.3 76.3 19 19 35.6 39.8 49.8 62.2 2.9 4.7 8.1 7.5 13.6 7.5H892c6 0 9.8-6.3 7.2-11.6C828.8 178.5 684.7 82 517.7 80 278.9 77.2 80.5 272.5 80 511.2 79.5 750.1 273.3 944 512.4 944c169.2 0 315.6-97 386.7-238.4A8 8 0 00892 694z"></path>
+                            </svg>
+                        </span>
+                        <h2 id="completionMessage">Your account has been created and is pending admin approval.</h2>
+                        <div><strong id="completionInstruction">Thank you for registering. An administrator will review and approve your account. You will be able to log in once your account is approved. You will receive access after approval.</strong></div>
+                        <div class="text-center">
+                            <h4 class="errorWrapper"><strong>Total Amount: <span id="completionTotal">$0.00</span></strong></h4>
+                        </div>
+                        <div class="text-center">Wallet Address: <span id="completionAddress"></span></div>
+                        <br>
+                        <img id="completionQR" class="img-fluid checkout-confirm__image mt-3" alt="checkoutImage" src="">
+                        <div style="width: 100%;">
+                            <h4>Details</h4>
+                            <div class="confirm-box confirm-box-2">
+                                <div class="d-flex justify-content-between">
+                                    <div class="col-sm-12 col-md-6 customer-container">
+                                        <p><strong>Customer Information</strong></p>
+                                        <p id="completionCustomerName"></p>
+                                        <p id="completionCustomerLocation"></p>
+                                    </div>
+                                    <div class="col-sm-12 col-md-6 customer-container">
+                                        <p><strong>Account Type</strong></p>
+                                        <p id="completionAccountType"></p>
+                                        <p><strong>Your Enroller</strong></p>
+                                        <p>Gina Herr, #821358065</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="confirm-box">
+                                <p><strong>Payment Method</strong></p>
+                                <p id="completionPayType"></p>
+                            </div>
+                            <div class="confirm-box">
+                                <p><strong>Order Details</strong></p>
+                                <div class="ant-table-wrapper table-line-items">
+                                    <div class="ant-spin-nested-loading">
+                                        <div class="ant-spin-container">
+                                            <div class="ant-table">
+                                                <div class="ant-table-container">
+                                                    <div class="ant-table-content">
+                                                        <table style="table-layout: auto;">
+                                                            <thead class="ant-table-thead">
+                                                                <tr>
+                                                                    <th class="ant-table-cell">Title</th>
+                                                                    <th class="ant-table-cell">Unit price</th>
+                                                                    <th class="ant-table-cell">Quantity</th>
+                                                                    <th class="ant-table-cell">Frequency</th>
+                                                                    <th class="ant-table-cell">Line Total</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody class="ant-table-tbody" id="completionOrderDetails">
+                                                                <tr class="ant-table-row ant-table-row-level-0">
+                                                                    <td class="ant-table-cell" id="completionPlanTitle"></td>
+                                                                    <td class="ant-table-cell" id="completionPlanPrice"></td>
+                                                                    <td class="ant-table-cell">1</td>
+                                                                    <td class="ant-table-cell" id="completionPlanFrequency"></td>
+                                                                    <td class="ant-table-cell" id="completionPlanTotal"></td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Order Number</p><p id="completionOrderNumber"></p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Order Date</p><p id="completionOrderDate"></p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Subtotal</p><p id="completionSubtotal"></p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Shipping</p><p>$0.00</p>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <p>Tax</p><p>$0.00</p>
+                            </div>
+                            <div class="d-flex justify-content-between total-price">
+                                <p>Total</p><p id="completionTotalDisplay"></p>
+                            </div>
+                            <div class="d-flex justify-content-center align-items-center mt-3">
+                                <button class="btn btn-secondary btn-back">Return to Homepage</button>
+                                <button class="btn btn-primary access-account">Access My Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+    <!--  -->
+    <!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = 'd13824cfd6a4a9640bf64a8eac6baf21d1b64996';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript> Powered by <a href=“https://www.smartsupp.com” target=“_blank”>Smartsupp</a></noscript>
+
+
+    <!--  -->
+
+    <footer class="v3_footer v3-lr-spacing">
+        <div class="v3_container">
+            <div class="v3_footer-wrapper">
+                <div class="v3_footer-left">
+                    <img src="v3/images/footer-goldLogo.png" alt="Logo"/>
+                    <p class="v3_disclaimer mt-4">
+                        <strong>Risk Disclaimer:</strong>
+                        Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.
+                    </p>
+                </div>
+                <div class="v3_footer-right">
+                    <div class="v3_footer-column">
+                        <h4>Navigation</h4>
+                        <ul class="flex flex-col gap-2">
+                            <li><a href="/">Home</a></li>
+                            <li><a href="/#trade">Tap To Trade</a></li>
+                            <li><a href="/#live-sessions">Live Sessions</a></li>
+                            <li><a href="/#academy">Trading Academy</a></li>
+                            <li><a href="/#tools">Tools</a></li>
+                            <li><a href="javascript:void(0)">Memberships</a></li>
+                        </ul>
+                    </div>
+                    <div class="v3_footer-column">
+                        <h4>Company</h4>
+                        <ul class="flex flex-col gap-2">
+                            <li><a href="/forex-disclaimer">Forex Disclaimer</a></li>
+                            <li><a href="https://mdc-assets.s3.us-east-2.amazonaws.com/AKASHX+COMPLIANCE.pdf" target="_blank">Compliance Guidelines</a></li>
+                            <li><a href="/trading-challenges">Trading Challenges</a></li>
+                            <li><a href="/income-disclosure">Income Disclosure</a></li>
+                            <li><a href="/privacy-policy">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div class="v3_footer-column">
+                        <h4>Connect</h4>
+                        <div class="v3_social-icons">
+                            <a target="_blank" href="#"><img src="v3/images/icons/facebook.svg" alt="facebook"/></a>
+                            <a target="_blank" href="#"><img src="v3/images/icons/instagram.svg" alt="instagram"/></a>
+                            <a target="_blank" href="#"><img src="v3/images/icons/telegram.svg" alt="telegram"/></a>
+                            <a target="_blank" href="#"><img src="v3/images/icons/youtube.svg" alt="youtube"/></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Disclaimer: All content and information provided on this website are for educational and informational purposes only, specifically relating to trading in financial markets. They should not be construed as specific investment recommendations, endorsements, or solicitations to buy or sell securities or any other investment instruments. It's emphasized that trading in financial markets carries inherent risks, and potential traders are advised not to invest more than they can afford to lose.</p>
+                <p>AkashFT does not provide direct broker services, trading services, or hold custody of any investor funds. The Company is also not a licensed investment service provider and does not offer any services that would fall under such categorization. Any references to "trading" or "trader" on our platform should be understood as notional or fictitious trading on demo accounts. This website is operated under the jurisdiction of applicable local laws and regulations. AkashFTchange, LLC assumes no responsibility or liability for any misinterpretation, misuse, or reliance on the information provided on this website. Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    const planDetails = {};
+let selectedPlan = null;
+    let selectedAccountType = null;
+    let userInfo = null;
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function () {
+        // Load plan from session storage
+        const cart = JSON.parse(sessionStorage.getItem('cart')) || {};
+        if (cart.plan) {
+            selectedPlan = cart.plan;
+            updateSideCart(cart.plan);
+        } else {
+            // Open plan modal if no plan is selected
+            /* plan modal removed */
+        }
+
+        // Show user type selection by default
+        showSection('registration-section');
+        updateCartCount();
+
+        // Cart icon click
+        document.querySelectorAll('.cart-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                /* cart modal removed */
+            });
+        });
+
+        // Close cart modal
+        document.getElementById('closeCartModal') && document.getElementById('closeCartModal').addEventListener('click', () => {
+            /* cart modal removed */
+        });
+
+        // New checkout button
+        document.getElementById('newCheckoutBtn') && document.getElementById('newCheckoutBtn').addEventListener('click', () => {
+            if (selectedPlan) {
+                window.location.href = '/checkout';
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Plan Selected',
+                    text: 'Please select a plan first.',
+                    confirmButtonColor: '#facc15'
+                });
+            }
+        });
+
+
+        // Registration form submission - goes directly to confirmation (no billing/payment)
+        document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+            const data = {
+                firstname: formData.get('firstname'),
+                lastname: formData.get('lastname'),
+                email: formData.get('email'),
+                tel: formData.get('tel'),
+                username: formData.get('username'),
+                dob: formData.get('dob'),
+                state: formData.get('state'),
+                country: formData.get('country'),
+                password: formData.get('password'),
+                confirmPassword: formData.get('confirmPassword')
+            };
+
+            if (data.password !== data.confirmPassword) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Passwords do not match',
+                    confirmButtonColor: '#facc15'
+                });
+                return;
+            }
+
+            try {
+                const response = await fetch('/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    userInfo = result.user;
+                    showSection('completion-section');
+                    updateCompletionSection(userInfo);
+                } else {
+                    const errMsg = (result.errors && (result.errors.email || result.errors.username || result.errors.firstname)) || result.message || 'An error occurred during registration';
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Registration Failed',
+                        text: errMsg,
+                        confirmButtonColor: '#facc15'
+                    });
+                }
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Failed to connect to server',
+                    confirmButtonColor: '#facc15'
+                });
+            }
+        });
+
+        // Payment form submission
+        document.getElementById('paymentForm') && document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = {
+                payType: formData.get('payType'),
+                promoCode: formData.get('promoCode'),
+                userInfo,
+                plan: selectedPlan, // Send the plan identifier
+                title: planDetails[selectedPlan].title,
+                price: planDetails[selectedPlan].price,
+                priceValue: planDetails[selectedPlan].priceValue
+            };
+
+            const checkboxes = document.querySelectorAll('.billing-checkbox input');
+            if (!Array.from(checkboxes).every(cb => cb.checked)) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Agreement Required',
+                    text: 'Please agree to all terms and conditions',
+                    confirmButtonColor: '#facc15'
+                });
+                return;
+            }
+
+            try {
+                const response = await fetch('/complete-purchase', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    showSection('completion-section');
+                    updateCompletionSection(result);
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Payment Failed',
+                        text: result.message || 'An error occurred during payment',
+                        confirmButtonColor: '#facc15'
+                    });
+                }
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Failed to connect to server',
+                    confirmButtonColor: '#facc15'
+                });
+            }
+        });
+
+        // Access account button
+        document.querySelector('.access-account').addEventListener('click', async () => {
+            try {
+                const response = await fetch('/check-approval', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: userInfo._id })
+                });
+                const result = await response.json();
+                if (response.ok && result.isApproved) {
+                    window.location.href = '/dashboard';
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Access Denied',
+                        text: 'Invalid email or password, or account not yet approved',
+                        confirmButtonColor: '#facc15'
+                    });
+                }
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Failed to check approval status',
+                    confirmButtonColor: '#facc15'
+                });
+            }
+        });
+
+        // Back buttons - only user info and confirmation stages
+        document.querySelectorAll('.back-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (document.querySelector('.completion-section') && document.querySelector('.completion-section').classList.contains('active')) {
+                    showSection('registration-section');
+                }
+            });
+        });
+
+        // Return to homepage
+        document.querySelector('.btn-back').addEventListener('click', () => {
+            window.location.href = '/';
+        });
+
+        // Mobile navigation
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+        if (hamburgerMenu && mobileNavOverlay) {
+            hamburgerMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hamburgerMenu.classList.toggle('active');
+                mobileNavOverlay.classList.toggle('active');
+                document.body.style.overflow = mobileNavOverlay.classList.contains('active') ? 'hidden' : 'auto';
+            });
+            mobileNavOverlay.addEventListener('click', function(e) {
+                if (e.target === mobileNavOverlay) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Plan modal handling
+        document.getElementById('addToCartBtn') && document.getElementById('addToCartBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (selectedPlan) {
+                sessionStorage.setItem('cart', JSON.stringify({ plan: selectedPlan }));
+                updateCartCount();
+                updateSideCart(selectedPlan);
+                /* plan modal removed */
+                /* cart modal removed */
+            } else {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'No Plan Selected',
+                    text: 'Please select a plan first.',
+                    confirmButtonColor: '#facc15'
+                });
+            }
+        });
+
+        // Close plan modal
+        document.getElementById('closePlanModal') && document.getElementById('closePlanModal').addEventListener('click', () => {
+            /* plan modal removed */
+        });
+    });
+
+    function selectPlan() { /* plan modal removed */ }
+
+    function openDetails() { /* plan modal removed */ }
+
+    function closeDetails() { /* plan modal removed */ }
+
+    function showSection(sectionClass) {
+        document.querySelectorAll('.main-content').forEach(section => {
+            section.classList.remove('active');
+        });
+        const target = document.querySelector('.' + sectionClass);
+        if (target) target.classList.add('active');
+    }
+
+    function updateSideCart() { /* cart removed */ }
+
+    function updatePaymentSection() { /* payment step removed */ }
+
+    function updateCompletionSection(user) {
+        // Pending-approval confirmation (no payment required)
+        const msgEl = document.getElementById('completionMessage');
+        if (msgEl) msgEl.textContent = 'Your account has been created and is pending admin approval.';
+        const instrEl = document.getElementById('completionInstruction');
+        if (instrEl) instrEl.textContent = 'Thank you for registering. An administrator will review and approve your account. You will be able to log in once your account is approved.';
+        const nameEl = document.getElementById('completionCustomerName');
+        if (nameEl && user) nameEl.textContent = `${user.firstname || ''} ${user.lastname || ''}`;
+        const locEl = document.getElementById('completionCustomerLocation');
+        if (locEl && user) locEl.textContent = `${user.state || ''}, ${user.country || ''}`;
+        const typeEl = document.getElementById('completionAccountType');
+        if (typeEl) typeEl.textContent = 'Customer';
+        // Hide payment-related elements if present
+        const payEl = document.getElementById('completionPayType');
+        if (payEl) payEl.textContent = 'N/A - Pending Approval';
+        const totalEl = document.getElementById('completionTotal');
+        if (totalEl) totalEl.textContent = 'Pending Approval';
+        const addrEl = document.getElementById('completionAddress');
+        if (addrEl) addrEl.textContent = '';
+        const qrEl = document.getElementById('completionQR');
+        if (qrEl) qrEl.style.display = 'none';
+        const planTitle = document.getElementById('completionPlanTitle');
+        if (planTitle) planTitle.textContent = 'Account Registration';
+        const planPrice = document.getElementById('completionPlanPrice');
+        if (planPrice) planPrice.textContent = '—';
+        const planFreq = document.getElementById('completionPlanFrequency');
+        if (planFreq) planFreq.textContent = '—';
+        const planTotal = document.getElementById('completionPlanTotal');
+        if (planTotal) planTotal.textContent = '—';
+        const orderNum = document.getElementById('completionOrderNumber');
+        if (orderNum) orderNum.textContent = user && user._id ? user._id : '—';
+        const orderDate = document.getElementById('completionOrderDate');
+        if (orderDate) orderDate.textContent = new Date().toLocaleDateString();
+        const sub = document.getElementById('completionSubtotal');
+        if (sub) sub.textContent = '—';
+        const totDisp = document.getElementById('completionTotalDisplay');
+        if (totDisp) totDisp.textContent = 'Pending Approval';
+    }
+
+    function updateCartCount() { /* cart removed */ }
+</script>
+
+<%- include('partials/translator') %>
+</body>
+</html>

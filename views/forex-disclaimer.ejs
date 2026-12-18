@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charSet="utf-8"/>
+        <meta charset="utf-8"/>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+        <link rel="shortcut icon" type="image/x-icon" href="/favicon.png"/>
+        <link rel="stylesheet" href="css/owl.carousel.min.css"/>
+        <link rel="stylesheet" href="css/aos.css"/>
+        <link rel="stylesheet" href="css/bootstrap.min.css"/>
+        <link rel="stylesheet" href="css/style.css"/>
+
+        <link rel="stylesheet" href="css/cartModal.css"/>
+         <link rel="stylesheet" href="css/planModal.css"/>
+
+        <link rel="stylesheet" href="css/checkout.css"/>
+        <link rel="stylesheet" href="fonts/stylesheet.css"/>
+        <link rel="stylesheet" href="assets/css/global.css"/>
+        <link rel="stylesheet" href="assets/dist/output.css"/>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="js/owl.carousel.js"></script>
+        <script src="js/aos.js"></script>
+        <script src="js/bootstrap.min.js"></script>
+        <script src="assets/js/global.js"></script>
+      
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+  // Scanners Section Carousel
+  const scannersSwiper = new Swiper('.v3_scannersSlider', {
+    loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    slidesPerView: 1,
+    spaceBetween: 20,
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 3,
+      },
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+  });
+
+  // Testimonials Section Carousels
+  const testimonialSwiperRTL = new Swiper('.testimonial-swiper.rtl', {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+      reverseDirection: true,
+    },
+    slidesPerView: 1,
+    spaceBetween: 20,
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 2,
+      },
+    },
+  });
+
+  const testimonialSwiperLTR = new Swiper('.testimonial-swiper.ltr', {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+    },
+    slidesPerView: 1,
+    spaceBetween: 20,
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+      },
+      1024: {
+        slidesPerView: 5,
+      },
+    },
+  });
+
+  // Modal Toggling Functionality
+  const getStartedButtons = document.querySelectorAll('.right-btn, .v3_btn__secondary, .button-shadow, .mobile-get-started-btn');
+  const mainModal = document.getElementById('mainModal');
+  const cartModal = document.querySelector('.cart-modal');
+  const cartIcon = document.querySelector('.ant-badge a');
+  const closePlanModalBtn = document.getElementById('closePlanModal');
+  const closeCartModalBtn = document.getElementById('closeCartModal');
+  const detailsOverlay = document.getElementById('detailsOverlay');
+
+  // Ensure modals start closed
+  if (mainModal) mainModal.style.display = 'none';
+  if (cartModal) cartModal.style.display = 'none';
+  if (detailsOverlay) detailsOverlay.style.display = 'none';
+
+  // Function to close all modals
+  function closeAllModals() {
+    if (mainModal) mainModal.style.display = 'none';
+    if (cartModal) cartModal.style.display = 'none';
+    if (detailsOverlay) detailsOverlay.style.display = 'none';
+  }
+
+  // Toggle Plan Modal for Get Started buttons
+  getStartedButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = '/checkout';
+    });
+  });
+
+  // Toggle Cart Modal for Add to Cart button - Only if a plan is selected
+  const addToCartBtn = document.querySelector('.continue-btn');
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (selectedPlan) { // Only open if a plan is selected
+        closeAllModals();
+        if (cartModal) cartModal.style.display = 'flex';
+      } else {
+        // Optionally show a message to select a plan first
+        alert('Please select a plan first.');
+      }
+    });
+  }
+
+  // Toggle Cart Modal for Cart Icon
+  if (cartIcon) {
+    cartIcon.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeAllModals();
+      if (cartModal) cartModal.style.display = 'flex';
+    });
+  }
+
+  // Close Plan Modal
+  if (closePlanModalBtn) {
+    closePlanModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeAllModals();
+    });
+  }
+
+  // Close Cart Modal
+  if (closeCartModalBtn) {
+    closeCartModalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeAllModals();
+    });
+  }
+
+  // Close Details Modal
+  const closeDetailsBtn = document.querySelector('#detailsOverlay .close-btn');
+  if (closeDetailsBtn) {
+    closeDetailsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeDetails();
+    });
+  }
+
+  // Close modals when clicking outside
+  if (mainModal) {
+    mainModal.addEventListener('click', (e) => {
+      if (e.target === mainModal) {
+        closeAllModals();
+      }
+    });
+  }
+
+  if (cartModal) {
+    cartModal.addEventListener('click', (e) => {
+      if (e.target === cartModal) {
+        closeAllModals();
+      }
+    });
+  }
+
+  if (detailsOverlay) {
+    detailsOverlay.addEventListener('click', (e) => {
+      if (e.target === detailsOverlay) {
+        closeDetails();
+      }
+    });
+  }
+});
+            </script>
+
+        <link rel="stylesheet" href="v3/css/common.css"/>
+        <link rel="stylesheet" href="v3/css/style.css"/>
+        <link rel="stylesheet" href="v3/css/custom.css"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" strategy="beforeInteractive"></script>
+        <title>AkashFT | Forex Disclaimer</title>
+        <meta name="author" content="AkashFT"/>
+        <meta name="keywords" content="AkashFT, Forex Disclaimer"/>
+        <meta name="description" content="AkashFT Forex Trading Disclaimer - Important risk information for forex trading."/>
+        <meta property="og:title" content="AkashFT | Forex Disclaimer"/>
+        <meta property="og:description" content="AkashFT Forex Trading Disclaimer - Important risk information for forex trading."/>
+        <meta property="og:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:creator" content="AkashFT"/>
+        <meta name="twitter:title" content="AkashFT | Forex Disclaimer"/>
+        <meta name="twitter:site" content="@AkashFT"/>
+        <meta name="twitter:image" content="https://mdc-assets.s3.us-east-2.amazonaws.com/akashx.png"/>
+        <meta name="twitter:description" content="AkashFT Forex Trading Disclaimer - Important risk information for forex trading."/>
+        <meta name="next-head-count" content="41"/>
+        <link rel="preload" href="_next/static/css/99b4e000.41069818.chunk.css" as="style"/>
+        <link rel="stylesheet" href="_next/static/css/99b4e000.41069818.chunk.css" data-n-g=""/>
+        <link rel="preload" href="_next/static/css/styles.b58c44ba.chunk.css" as="style"/>
+        <link rel="stylesheet" href="_next/static/css/styles.b58c44ba.chunk.css" data-n-g=""/>
+        <noscript data-n-css=""></noscript>
+        <link rel="preload" href="_next/static/chunks/main-c3046b34bf32970c4871.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/webpack-97ee428d5ed314422498.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/framework.18d558d2b4c8a3aacdb2.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/99b4e000.c5c78fc6aa82530ec5d7.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/commons.1a2f0beb68dde63ffc95.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/bda67a701e81d321d21121d2a3aa75751812206b.b39e4e79949dc0971ec5.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/styles.e722d27ed0312f91b06b.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/pages/_app-b701e4ec73f42b17b6ce.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/252f366e.adfc61d9d6639236f16b.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/1bfc9850.bf7dab372c58d75cfb60.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/0c428ae2.9d5d32ec6366289a5347.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/d7eeaac4.1f2c6e7793a86efbc06e.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/e7cb5cc3.cd6d586ce09049942c9e.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/75fc9c18.1ab15776d0aba06a30e0.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/621227271c38d38d250eb42584f47fc6b0984f03.09f7b7b2f503907c811d.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/997c21c6168a7ce6d104ee1cdfe77bfeed6a8ff7.8b8ec6aaade120bb8291.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/238de9e4393745a1149717717f00b0bf7220463f.df3018d32db5077dca23.js" as="script"/>
+        <link rel="preload" href="_next/static/chunks/pages/index-56321ca24cc2e571bf74.js" as="script"/>
+       
+       <style>
+  .country-select, .language-select {
+    background-color: #333;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .language-select {
+    max-height: 300px;
+    overflow-y: auto;
+    display: block;
+  }
+
+  /* Mobile Navigation Styles */
+  @media (max-width: 1023px) {
+    .mobile-nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .mobile-nav-overlay.active {
+      transform: translateX(0);
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .mobile-nav-link {
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .mobile-nav-link:hover {
+      color: #facc15;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-nav-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .mobile-login-btn {
+      background: transparent;
+      color: white;
+      border: 1px solid #facc15;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-login-btn:hover {
+      background: #facc15;
+      color: #000;
+    }
+
+    .mobile-get-started-btn {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .mobile-get-started-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.6);
+    }
+
+    .mobile-cart-icon {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 0.5rem;
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+    }
+
+    .hamburger-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger-line {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger-menu.active .hamburger-line:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger-menu.active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-menu.active .hamburger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Plan Modal Styles */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: #facc15;
+    }
+
+    .plans {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .plan {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .plan:hover::before {
+      left: 100%;
+    }
+
+    .plan:hover {
+      border-color: #facc15;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .plan.selected {
+      border-color: #facc15;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.3);
+    }
+
+    .plan h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .plan p {
+      margin: 0 0 1rem 0;
+      font-weight: bold;
+      color: #facc15;
+      font-size: 1.1rem;
+    }
+
+    .plan button {
+      background: transparent;
+      border: 1px solid #facc15;
+      color: #facc15;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .plan button:hover {
+      background: #facc15;
+      color: #000;
+    }
+
+    .plan.selected button {
+      background: #000;
+      color: #facc15;
+      border-color: #000;
+    }
+
+    .continue-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+    }
+
+    .continue-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .details-modal {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    .details-modal h3 {
+      margin: 0 0 0.5rem 0;
+      color: #333;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .details-modal p {
+      font-weight: bold;
+      color: #facc15;
+      margin: 0 0 1.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .details-modal ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .details-modal li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .details-modal li:last-child {
+      border-bottom: none;
+    }
+
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .cart-modal.active {
+      display: flex;
+    }
+
+    @media (max-width: 1023px) {
+      .cart-modal {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .cart-items, .order-summary {
+        max-width: 90%;
+        margin: 0.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cart-modal {
+        flex-direction: row;
+        gap: 2rem;
+      }
+      
+      .cart-items {
+        flex: 2;
+        max-width: 60%;
+      }
+      
+      .order-summary {
+        flex: 1;
+        max-width: 35%;
+      }
+    }
+
+    .cart-items, .order-summary {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      margin: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .cart-items {
+      flex: 2;
+    }
+
+    .order-summary {
+      flex: 1;
+    }
+
+    .button {
+      width: 100%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+
+    .summary-line span:first-child {
+      font-weight: 500;
+    }
+
+    .summary-line span:last-child {
+      font-weight: bold;
+      color: #facc15;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-nav-overlay,
+    .hamburger-menu,
+    .mobile-cart-icon {
+      display: none !important;
+    }
+  }
+
+  /* Page Content Styling - Centered with proper top margin */
+  .page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    min-height: calc(100vh - 200px);
+    box-sizing: border-box;
+  }
+
+  /* Desktop and Large Screens */
+  @media (min-width: 1024px) {
+    .page-container {
+      margin-top: 140px;
+      padding: 3rem 2rem;
+      max-width: 1000px;
+    }
+  }
+
+  /* Medium Screens (Tablet) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .page-container {
+      margin-top: 130px;
+      padding: 2.5rem 1.5rem;
+      max-width: 900px;
+    }
+  }
+
+  /* Small Screens (Mobile) */
+  @media (max-width: 767px) {
+    .page-container {
+      margin-top: 120px;
+      padding: 2rem 1rem;
+      max-width: 100%;
+    }
+  }
+
+  /* Forex Disclaimer Specific Content Styling */
+  .forex-disclaimer__Wrapper-sc-xflui7-0 {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .doc-content {
+    width: 100%;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .doc-content h3 {
+    color: #333;
+    font-size: 1.25rem;
+    margin: 1.5rem 0 1rem 0;
+    font-weight: 600;
+  }
+
+  .doc-content p {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+
+  .doc-content ul {
+    margin: 1rem 0;
+    padding-left: 2rem;
+  }
+
+  .doc-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .doc-content ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+  }
+
+  .doc-content ol li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Footer adjustments for centered content */
+  .v3_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    .v3_container {
+      padding: 0 2rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .v3_container {
+      padding: 0 1rem;
+    }
+  }
+</style>
+    </head>
+    <body style="overflow: visible; position: relative; min-height: 100%; top: 0px;" data-aos-easing="ease" data-aos-duration="400" data-aos-delay="0">
+        <div id="__next">
+            <body style="overflow: visible;">
+                <div class="ForexDisclaimer unauther-user">
+                    <header class="fixed top-0 w-full z-20 transition-all duration-150 ">
+                        <div class="w-full relative">
+                            <div class="relative z-10 flex items-center justify-center h-full px-4 md:px-16 py-[2px] font-onest-regular font-bold text-sm leading-medium_0 text-white bg-gradient-to-b from-black to-black/80" style="background-color:">
+                                <div class="relative z-50 flex items-center h-full justify-between w-full max-w-[1440px] ">
+                                    <div class="">
+                                        <div>
+                                            <div class="ant-dropdown-trigger currency-cont" style="display:flex;align-items:center">
+                                                <div class="country-flag__Wrapper-sc-j9sh7q-0 JHSUU">
+                                                    <div class="container">
+                                                        <select class="country-select" name="country">
+                                                            <option value="">Select Country</option>
+                                                            <option value="AF">Afghanistan</option>
+                                                            <option value="AL">Albania</option>
+                                                            <option value="DZ">Algeria</option>
+                                                            <option value="AD">Andorra</option>
+                                                            <option value="AO">Angola</option>
+                                                            <option value="AI">Anguilla</option>
+                                                            <option value="AG">Antigua and Barbuda</option>
+                                                            <option value="AR">Argentina</option>
+                                                            <option value="AM">Armenia</option>
+                                                            <option value="AW">Aruba</option>
+                                                            <option value="AU">Australia</option>
+                                                            <option value="AT">Austria</option>
+                                                            <option value="AZ">Azerbaijan</option>
+                                                            <option value="BS">Bahamas</option>
+                                                            <option value="BH">Bahrain</option>
+                                                            <option value="BD">Bangladesh</option>
+                                                            <option value="BB">Barbados</option>
+                                                            <option value="BY">Belarus</option>
+                                                            <option value="BE">Belgium</option>
+                                                            <option value="BZ">Belize</option>
+                                                            <option value="BJ">Benin</option>
+                                                            <option value="BM">Bermuda</option>
+                                                            <option value="BT">Bhutan</option>
+                                                            <option value="BO">Bolivia</option>
+                                                            <option value="BA">Bosnia and Herzegovina</option>
+                                                            <option value="BW">Botswana</option>
+                                                            <option value="BR">Brazil</option>
+                                                            <option value="BN">Brunei</option>
+                                                            <option value="BG">Bulgaria</option>
+                                                            <option value="BF">Burkina Faso</option>
+                                                            <option value="BI">Burundi</option>
+                                                            <option value="CV">Cabo Verde</option>
+                                                            <option value="KH">Cambodia</option>
+                                                            <option value="CM">Cameroon</option>
+                                                            <option value="CA">Canada</option>
+                                                            <option value="KY">Cayman Islands</option>
+                                                            <option value="CF">Central African Republic</option>
+                                                            <option value="TD">Chad</option>
+                                                            <option value="CL">Chile</option>
+                                                            <option value="CN">China</option>
+                                                            <option value="CO">Colombia</option>
+                                                            <option value="KM">Comoros</option>
+                                                            <option value="CG">Congo</option>
+                                                            <option value="CD">Congo (DRC)</option>
+                                                            <option value="CR">Costa Rica</option>
+                                                            <option value="HR">Croatia</option>
+                                                            <option value="CU">Cuba</option>
+                                                            <option value="CY">Cyprus</option>
+                                                            <option value="CZ">Czech Republic</option>
+                                                            <option value="DK">Denmark</option>
+                                                            <option value="DJ">Djibouti</option>
+                                                            <option value="DM">Dominica</option>
+                                                            <option value="DO">Dominican Republic</option>
+                                                            <option value="EC">Ecuador</option>
+                                                            <option value="EG">Egypt</option>
+                                                            <option value="SV">El Salvador</option>
+                                                            <option value="GQ">Equatorial Guinea</option>
+                                                            <option value="ER">Eritrea</option>
+                                                            <option value="EE">Estonia</option>
+                                                            <option value="SZ">Eswatini</option>
+                                                            <option value="ET">Ethiopia</option>
+                                                            <option value="FJ">Fiji</option>
+                                                            <option value="FI">Finland</option>
+                                                            <option value="FR">France</option>
+                                                            <option value="GA">Gabon</option>
+                                                            <option value="GM">Gambia</option>
+                                                            <option value="GE">Georgia</option>
+                                                            <option value="DE">Germany</option>
+                                                            <option value="GH">Ghana</option>
+                                                            <option value="GI">Gibraltar</option>
+                                                            <option value="GR">Greece</option>
+                                                            <option value="GD">Grenada</option>
+                                                            <option value="GT">Guatemala</option>
+                                                            <option value="GN">Guinea</option>
+                                                            <option value="GW">Guinea-Bissau</option>
+                                                            <option value="GY">Guyana</option>
+                                                            <option value="HT">Haiti</option>
+                                                            <option value="HN">Honduras</option>
+                                                            <option value="HK">Hong Kong</option>
+                                                            <option value="HU">Hungary</option>
+                                                            <option value="IS">Iceland</option>
+                                                            <option value="IN">India</option>
+                                                            <option value="ID">Indonesia</option>
+                                                            <option value="IR">Iran</option>
+                                                            <option value="IQ">Iraq</option>
+                                                            <option value="IE">Ireland</option>
+                                                            <option value="IL">Israel</option>
+                                                            <option value="IT">Italy</option>
+                                                            <option value="JM">Jamaica</option>
+                                                            <option value="JP">Japan</option>
+                                                            <option value="JO">Jordan</option>
+                                                            <option value="KZ">Kazakhstan</option>
+                                                            <option value="KE">Kenya</option>
+                                                            <option value="KI">Kiribati</option>
+                                                            <option value="KP">North Korea</option>
+                                                            <option value="KR">South Korea</option>
+                                                            <option value="KW">Kuwait</option>
+                                                            <option value="KG">Kyrgyzstan</option>
+                                                            <option value="LA">Laos</option>
+                                                            <option value="LV">Latvia</option>
+                                                            <option value="LB">Lebanon</option>
+                                                            <option value="LS">Lesotho</option>
+                                                            <option value="LR">Liberia</option>
+                                                            <option value="LY">Libya</option>
+                                                            <option value="LI">Liechtenstein</option>
+                                                            <option value="LT">Lithuania</option>
+                                                            <option value="LU">Luxembourg</option>
+                                                            <option value="MO">Macao</option>
+                                                            <option value="MG">Madagascar</option>
+                                                            <option value="MW">Malawi</option>
+                                                            <option value="MY">Malaysia</option>
+                                                            <option value="MV">Maldives</option>
+                                                            <option value="ML">Mali</option>
+                                                            <option value="MT">Malta</option>
+                                                            <option value="MH">Marshall Islands</option>
+                                                            <option value="MR">Mauritania</option>
+                                                            <option value="MU">Mauritius</option>
+                                                            <option value="MX">Mexico</option>
+                                                            <option value="FM">Micronesia</option>
+                                                            <option value="MD">Moldova</option>
+                                                            <option value="MC">Monaco</option>
+                                                            <option value="MN">Mongolia</option>
+                                                            <option value="ME">Montenegro</option>
+                                                            <option value="MS">Montserrat</option>
+                                                            <option value="MA">Morocco</option>
+                                                            <option value="MZ">Mozambique</option>
+                                                            <option value="MM">Myanmar</option>
+                                                            <option value="NA">Namibia</option>
+                                                            <option value="NR">Nauru</option>
+                                                            <option value="NP">Nepal</option>
+                                                            <option value="NL">Netherlands</option>
+                                                            <option value="NZ">New Zealand</option>
+                                                            <option value="NI">Nicaragua</option>
+                                                            <option value="NE">Niger</option>
+                                                            <option value="NG">Nigeria</option>
+                                                            <option value="NU">Niue</option>
+                                                            <option value="NO">Norway</option>
+                                                            <option value="OM">Oman</option>
+                                                            <option value="PK">Pakistan</option>
+                                                            <option value="PW">Palau</option>
+                                                            <option value="PA">Panama</option>
+                                                            <option value="PG">Papua New Guinea</option>
+                                                            <option value="PY">Paraguay</option>
+                                                            <option value="PE">Peru</option>
+                                                            <option value="PH">Philippines</option>
+                                                            <option value="PL">Poland</option>
+                                                            <option value="PT">Portugal</option>
+                                                            <option value="PR">Puerto Rico</option>
+                                                            <option value="QA">Qatar</option>
+                                                            <option value="RO">Romania</option>
+                                                            <option value="RU">Russia</option>
+                                                            <option value="RW">Rwanda</option>
+                                                            <option value="KN">Saint Kitts and Nevis</option>
+                                                            <option value="LC">Saint Lucia</option>
+                                                            <option value="VC">Saint Vincent and the Grenadines</option>
+                                                            <option value="WS">Samoa</option>
+                                                            <option value="SM">San Marino</option>
+                                                            <option value="ST">Sao Tome and Principe</option>
+                                                            <option value="SA">Saudi Arabia</option>
+                                                            <option value="SN">Senegal</option>
+                                                            <option value="RS">Serbia</option>
+                                                            <option value="SC">Seychelles</option>
+                                                            <option value="SL">Sierra Leone</option>
+                                                            <option value="SG">Singapore</option>
+                                                            <option value="SK">Slovakia</option>
+                                                            <option value="SI">Slovenia</option>
+                                                            <option value="SB">Solomon Islands</option>
+                                                            <option value="SO">Somalia</option>
+                                                            <option value="ZA">South Africa</option>
+                                                            <option value="SS">South Sudan</option>
+                                                            <option value="ES">Spain</option>
+                                                            <option value="LK">Sri Lanka</option>
+                                                            <option value="SD">Sudan</option>
+                                                            <option value="SR">Suriname</option>
+                                                            <option value="SE">Sweden</option>
+                                                            <option value="CH">Switzerland</option>
+                                                            <option value="SY">Syria</option>
+                                                            <option value="TW">Taiwan</option>
+                                                            <option value="TJ">Tajikistan</option>
+                                                            <option value="TZ">Tanzania</option>
+                                                            <option value="TH">Thailand</option>
+                                                            <option value="TL">Timor-Leste</option>
+                                                            <option value="TG">Togo</option>
+                                                            <option value="TO">Tonga</option>
+                                                            <option value="TT">Trinidad and Tobago</option>
+                                                            <option value="TN">Tunisia</option>
+                                                            <option value="TR">Turkey</option>
+                                                            <option value="TM">Turkmenistan</option>
+                                                            <option value="TV">Tuvalu</option>
+                                                            <option value="UG">Uganda</option>
+                                                            <option value="UA">Ukraine</option>
+                                                            <option value="AE">United Arab Emirates</option>
+                                                            <option value="GB">United Kingdom</option>
+                                                            <option value="US">United States</option>
+                                                            <option value="UY">Uruguay</option>
+                                                            <option value="UZ">Uzbekistan</option>
+                                                            <option value="VU">Vanuatu</option>
+                                                            <option value="VE">Venezuela</option>
+                                                            <option value="VN">Vietnam</option>
+                                                            <option value="YE">Yemen</option>
+                                                            <option value="ZM">Zambia</option>
+                                                            <option value="ZW">Zimbabwe</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="others-container max-md:hidden"></div>
+                                    <div class="relative">
+                                        <select class="language-select" name="language">
+                            <option value="">Select Language</option>
+                            <option value="af">Afrikaans</option>
+                            <option value="sq">Albanian</option>
+                            <option value="am">Amharic</option>
+                            <option value="ar">Arabic</option>
+                            <option value="hy">Armenian</option>
+                            <option value="az">Azerbaijani</option>
+                            <option value="eu">Basque</option>
+                            <option value="be">Belarusian</option>
+                            <option value="bn">Bengali</option>
+                            <option value="bs">Bosnian</option>
+                            <option value="bg">Bulgarian</option>
+                            <option value="ca">Catalan</option>
+                            <option value="ceb">Cebuano</option>
+                            <option value="ny">Chichewa</option>
+                            <option value="zh-CN">Chinese (Simplified)</option>
+                            <option value="zh-TW">Chinese (Traditional)</option>
+                            <option value="co">Corsican</option>
+                            <option value="hr">Croatian</option>
+                            <option value="cs">Czech</option>
+                            <option value="da">Danish</option>
+                            <option value="nl">Dutch</option>
+                            <option value="en">English</option>
+                            <option value="eo">Esperanto</option>
+                            <option value="et">Estonian</option>
+                            <option value="tl">Filipino</option>
+                            <option value="fi">Finnish</option>
+                            <option value="fr">French</option>
+                            <option value="fy">Frisian</option>
+                            <option value="gl">Galician</option>
+                            <option value="ka">Georgian</option>
+                            <option value="de">German</option>
+                            <option value="el">Greek</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="ht">Haitian Creole</option>
+                            <option value="ha">Hausa</option>
+                            <option value="haw">Hawaiian</option>
+                            <option value="iw">Hebrew</option>
+                            <option value="hi">Hindi</option>
+                            <option value="hmn">Hmong</option>
+                            <option value="hu">Hungarian</option>
+                            <option value="is">Icelandic</option>
+                            <option value="ig">Igbo</option>
+                            <option value="id">Indonesian</option>
+                            <option value="ga">Irish</option>
+                            <option value="it">Italian</option>
+                            <option value="ja">Japanese</option>
+                            <option value="jw">Javanese</option>
+                            <option value="kn">Kannada</option>
+                            <option value="kk">Kazakh</option>
+                            <option value="km">Khmer</option>
+                            <option value="rw">Kinyarwanda</option>
+                            <option value="ko">Korean</option>
+                            <option value="ku">Kurdish (Kurmanji)</option>
+                            <option value="ky">Kyrgyz</option>
+                            <option value="lo">Lao</option>
+                            <option value="la">Latin</option>
+                            <option value="lv">Latvian</option>
+                            <option value="lt">Lithuanian</option>
+                            <option value="lb">Luxembourgish</option>
+                            <option value="mk">Macedonian</option>
+                            <option value="mg">Malagasy</option>
+                            <option value="ms">Malay</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="mt">Maltese</option>
+                            <option value="mi">Maori</option>
+                            <option value="mr">Marathi</option>
+                            <option value="mn">Mongolian</option>
+                            <option value="my">Myanmar (Burmese)</option>
+                            <option value="ne">Nepali</option>
+                            <option value="no">Norwegian</option>
+                            <option value="or">Odia (Oriya)</option>
+                            <option value="ps">Pashto</option>
+                            <option value="fa">Persian</option>
+                            <option value="pl">Polish</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="ro">Romanian</option>
+                            <option value="ru">Russian</option>
+                            <option value="sm">Samoan</option>
+                            <option value="gd">Scots Gaelic</option>
+                            <option value="sr">Serbian</option>
+                            <option value="st">Sesotho</option>
+                            <option value="sn">Shona</option>
+                            <option value="sd">Sindhi</option>
+                            <option value="si">Sinhala</option>
+                            <option value="sk">Slovak</option>
+                            <option value="sl">Slovenian</option>
+                            <option value="so">Somali</option>
+                            <option value="es">Spanish</option>
+                            <option value="su">Sundanese</option>
+                            <option value="sw">Swahili</option>
+                            <option value="sv">Swedish</option>
+                            <option value="tg">Tajik</option>
+                            <option value="ta">Tamil</option>
+                            <option value="tt">Tatar</option>
+                            <option value="te">Telugu</option>
+                            <option value="th">Thai</option>
+                            <option value="tr">Turkish</option>
+                            <option value="tk">Turkmen</option>
+                            <option value="uk">Ukrainian</option>
+                            <option value="ur">Urdu</option>
+                            <option value="ug">Uyghur</option>
+                            <option value="uz">Uzbek</option>
+                            <option value="vi">Vietnamese</option>
+                            <option value="cy">Welsh</option>
+                            <option value="xh">Xhosa</option>
+                            <option value="yi">Yiddish</option>
+                            <option value="yo">Yoruba</option>
+                            <option value="zu">Zulu</option>
+</select>
+                                    </div>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="nav-toggle" class="hidden peer"/>
+                            <nav class="flex justify-center w-full h-24 bg-gradient-to-b from-black/80 to-transparent px-4 md:px-16" style="background-color:">
+                                <div class="flex flex-row justify-between items-center w-full max-w-[1440px] cursor-pointer">
+                                    <img src="assets/img/footer/goldLogo.png" alt="logo" class="w-auto h-12"/>
+                                    
+                                    <!-- Mobile Hamburger Menu -->
+                                    <div class="lg:hidden hamburger-menu" id="hamburger-menu">
+                                        <div class="hamburger-line"></div>
+                                        <div class="hamburger-line"></div>
+                                        <div class="hamburger-line"></div>
+                                    </div>
+
+                                    <!-- Desktop Navigation -->
+                                    <div class="hidden lg:block">
+                                        <div id="mobile-menu" class="flex flex-row justify-center items-center lg:gap-3 min-[1111px]:gap-12 font-onest-regular leading-medium_1 text-white lg:bg-transparent lg:backdrop-blur-none">
+                                            <a href="/#trade" class="text-[16px] hover:text-yellow-400 transition-colors">Trade</a>
+                                            <a href="/#live-sessions" class="text-[16px] hover:text-yellow-400 transition-colors">Live Sessions</a>
+                                            <a href="/#academy" class="text-[16px] hover:text-yellow-400 transition-colors">Academy</a>
+                                            <a href="/#tools" class="text-[16px] hover:text-yellow-400 transition-colors">Tools</a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Desktop Right Section -->
+                                    <div class="hidden lg:flex flex-row items-center justify-center lg:gap-1 min-[1111px]:gap-4">
+                                        <div class="v3_links v3_flex-center">
+                                            <a href="/login" target="_blank">Login</a>
+                                            <a href="javascript:void(0)" class="right-btn">Get Started</a>
+                                        </div>
+                                        <div style="position:relative;top:3px;margin-right:24px">
+                                            <span class="ant-badge">
+                                                <a href="#">
+                                                    <img src="images/Header/cart.png"/>
+                                                </a>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mobile Cart Icon -->
+                                    
+                                </div>
+                            </nav>
+
+                            <!-- Mobile Navigation Overlay -->
+                            <div class="mobile-nav-overlay lg:hidden" id="mobile-nav-overlay">
+                                <div class="mobile-nav-links">
+                                    <a href="/#trade" class="mobile-nav-link">Trade</a>
+                                    <a href="/#live-sessions" class="mobile-nav-link">Live Sessions</a>
+                                    <a href="/#academy" class="mobile-nav-link">Academy</a>
+                                    <a href="/#tools" class="mobile-nav-link">Tools</a>
+                                </div>
+                                
+                                <div class="mobile-nav-buttons">
+                                    <a href="/login" class="mobile-login-btn">LOGIN</a>
+                                    <button class="mobile-get-started-btn right-btn">Get Started Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="page-container bg-white">
+                        <div class="forex-disclaimer__Wrapper-sc-xflui7-0 glQBMG">
+                            <div class="c39 c40 doc-content ">
+                                <p class="c42">
+                                    <span class="c14 c15 c20 c46">Forex Disclaimer</span>
+                                </p>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">1. &nbsp; </span>
+                                        <span class="c17 c14">Risk Disclosure:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">Trading foreign exchange (Forex), contracts for difference (CFDs), and other leveraged financial instruments involves significant risk and is not suitable for all investors. The high degree of leverage can work both for and against you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk tolerance.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">2. &nbsp; </span>
+                                        <span class="c17 c14">No Guarantee of Profits:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">There is no guarantee that you will earn profits or avoid losses when trading Forex. Past performance of any trading strategy, indicator, or system does not guarantee future results. You should be prepared to lose some or all of your investment and only trade with money you can afford to lose.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">3. &nbsp; </span>
+                                        <span class="c17 c14">Market Risks and Volatility:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">The Forex market is highly volatile, and price movements can be sudden and unpredictable. Economic news, market conditions, and geopolitical events can cause rapid changes in price that may result in substantial losses.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">4. &nbsp; </span>
+                                        <span class="c17 c14">No Financial Advice:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">Akashx.com provides educational content and trading tools but does not offer financial or investment advice. Any information provided is for informational and educational purposes only and should not be construed as a recommendation to buy, sell, or hold any financial instrument. You are solely responsible for your trading decisions.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">5. &nbsp; </span>
+                                        <span class="c17 c14">Third-Party Services and Tools:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">Akashx.com may provide access to third-party trading tools, indicators, and software. We do not control, endorse, or assume responsibility for the accuracy, reliability, or performance of these third-party services.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">6. &nbsp; </span>
+                                        <span class="c17 c14">Legal and Regulatory Compliance:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">Trading Forex may be subject to regulatory restrictions in certain jurisdictions. It is your responsibility to ensure that you comply with the laws and regulations applicable in your country before engaging in Forex trading.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">7. &nbsp; </span>
+                                        <span class="c17 c14">Limitation of Liability:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">Akashx.com, its owners, affiliates, and employees are not liable for any direct or indirect loss or damage, including financial losses, incurred as a result of using our website, services, or trading platforms. By using Akashx.com, you accept full responsibility for your trading decisions and acknowledge that all trading involves risk.</span>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h3 class="c11 c28 mb-2" id="h.ig6zb74tmbzz">
+                                        <span class="c15">8. &nbsp; </span>
+                                        <span class="c17 c14">Consult a Professional:</span>
+                                    </h3>
+                                    <p class="c2">
+                                        <span class="c1">We strongly recommend consulting with a licensed financial advisor or tax professional before engaging in Forex trading.</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="height: 60px;"></div>
+                    </div>
+                      
+                      
+
+                       <!-- start of plan modal -->
+
+
+                  
+                        <script>
+    let selectedPlan = null;
+
+    const planDetails = {};
+function selectPlan() { /* plan modal removed */ }
+    }
+
+    function openDetails() { /* plan modal removed */ });
+
+        // Show details modal and hide main modal
+        document.getElementById("detailsOverlay").style.display = "flex";
+        document.getElementById("detailsOverlay").classList.add('active');
+        /* plan modal removed */
+    }
+
+    function closeDetails() { /* plan modal removed */ }
+
+    // Initialize continue button as disabled
+    document.addEventListener('DOMContentLoaded', function() {
+        const continueBtn = document.getElementById('addToCartBtn');
+        if (continueBtn && !selectedPlan) {
+            continueBtn.disabled = true;
+            continueBtn.textContent = '• SELECT A PLAN TO CONTINUE';
+        }
+    });
+</script>
+                        <!-- end of plan modal -->
+
+                     <!-- start of cart modal code -->
+
+<!-- end of cart modal code -->
+
+<!-- Mobile Navigation Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Mobile Navigation Toggle
+        const hamburgerMenu = document.getElementById('hamburger-menu');
+        const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+        const body = document.body;
+
+        if (hamburgerMenu && mobileNavOverlay) {
+            hamburgerMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+                hamburgerMenu.classList.toggle('active');
+                mobileNavOverlay.classList.toggle('active');
+                
+                // Prevent body scroll when menu is open
+                if (mobileNavOverlay.classList.contains('active')) {
+                    body.style.overflow = 'hidden';
+                } else {
+                    body.style.overflow = 'auto';
+                }
+            });
+
+            // Close menu when clicking on overlay
+            mobileNavOverlay.addEventListener('click', function(e) {
+                if (e.target === mobileNavOverlay) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                }
+            });
+
+            // Close menu when clicking on nav links
+            const mobileNavLinks = mobileNavOverlay.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                });
+            });
+
+            // Close menu when clicking Get Started button
+            const mobileGetStartedBtn = mobileNavOverlay.querySelector('.mobile-get-started-btn');
+            if (mobileGetStartedBtn) {
+                mobileGetStartedBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                });
+            }
+
+            // Close menu when clicking Login button
+            const mobileLoginBtn = mobileNavOverlay.querySelector('.mobile-login-btn');
+            if (mobileLoginBtn) {
+                mobileLoginBtn.addEventListener('click', function() {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                });
+            }
+
+            // Close menu on window resize to desktop
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 1024) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        // Mobile Cart Icon Click
+        const mobileCartIcon = document.querySelector('.mobile-cart-icon .ant-badge a');
+        const cartModal = document.querySelector('.cart-modal');
+        if (mobileCartIcon && cartModal) {
+            mobileCartIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                // Close mobile menu if open
+                if (hamburgerMenu && mobileNavOverlay) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    body.style.overflow = 'auto';
+                }
+                // Show cart modal
+                if (cartModal) {
+                    cartModal.style.display = 'flex';
+                    cartModal.classList.add('active');
+                }
+            });
+        }
+
+        // Enhanced cart modal functionality
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (selectedPlan) {
+                    // Update cart with selected plan
+                    const planDetailsObj = planDetails[selectedPlan];
+                    const cartItemsList = document.getElementById('cartItemsList');
+                    const selectedPlanInfo = document.getElementById('selectedPlanInfo');
+                    const cartPlanTitle = document.getElementById('cartPlanTitle');
+                    const cartPlanPrice = document.getElementById('cartPlanPrice');
+                    const totalPrice = document.getElementById('totalPrice');
+                    const totalVolume = document.getElementById('totalVolume');
+
+                    // Hide empty cart message
+                    cartItemsList.style.display = 'none';
+                    
+                    // Show selected plan info
+                    selectedPlanInfo.style.display = 'block';
+                    cartPlanTitle.textContent = planDetailsObj.title;
+                    cartPlanPrice.textContent = planDetailsObj.price;
+                    
+                    // Update totals (you can modify these values based on your business logic)
+                    let priceValue = 0;
+                    if (selectedPlan === 'monthly') priceValue = 149;
+                    else if (selectedPlan === '6months') priceValue = 749;
+                    else if (selectedPlan === 'annual') priceValue = 999;
+                    else if (selectedPlan === 'gold') priceValue = 2999;
+                    
+                    totalPrice.textContent = `$${priceValue.toLocaleString()}.00`;
+                    totalVolume.textContent = priceValue;
+
+                    // Close main modal and open cart modal
+                    /* plan modal removed */
+                    if (cartModal) {
+                        cartModal.style.display = 'flex';
+                        cartModal.classList.add('active');
+                    }
+                } else {
+                    alert('Please select a plan first.');
+                }
+            });
+        }
+    });
+</script>
+
+                    </div>
+                    <footer class="v3_footer v3-lr-spacing">
+                        <div class="v3_container">
+                            <div class="v3_footer-wrapper">
+                                <div class="v3_footer-left">
+                                    <img src="v3/images/footer-goldLogo.png" alt="Logo"/>
+                                    <p class="v3_disclaimer mt-4">
+                                        <strong>Risk Disclaimer:</strong>
+                                        Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.
+                                    </p>
+                                </div>
+                                <div class="v3_footer-right">
+                                    <div class="v3_footer-column">
+                                        <h4>Navigation</h4>
+                                        <ul class="flex flex-col gap-2">
+                                            <li>
+                                                <a href="/">Home</a>
+                                            </li>
+                                            <li>
+                                                <a href="/#trade">Tap To Trade</a>
+                                            </li>
+                                            <li>
+                                                <a href="/#live-sessions">Live Sessions</a>
+                                            </li>
+                                            <li>
+                                                <a href="/#academy">Trading Academy</a>
+                                            </li>
+                                            <li>
+                                                <a href="/#tools">Tools</a>
+                                            </li>
+                                            <li>
+                                                <a href="javascript:void(0)">Memberships</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="v3_footer-column">
+                                        <h4>Company</h4>
+                                        <ul class="flex flex-col gap-2">
+                                            <li>
+                                                <a href="/forex-disclaimer">Forex Disclaimer</a>
+                                            </li>
+                                            <li>
+                                                <a href="https://mdc-assets.s3.us-east-2.amazonaws.com/AKASHX+COMPLIANCE.pdf" target="_blank">Compliance Guidelines</a>
+                                            </li>
+                                            <li>
+                                                <a href="/trading-challenges">Trading Challenges</a>
+                                            </li>
+                                            <li>
+                                                <a href="/income-disclaimer">Income Disclosure</a>
+                                            </li>
+                                            <li>
+                                                <a href="/privacy-policy">Privacy Policy</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="v3_footer-column">
+                                       <h4>Connect</h4>
+                                        <div class="v3_social-icons">
+                                            <a target="_blank" href="#">
+                                                <img src="v3/images/icons/facebook.svg" alt="facebook"/>
+                                            </a>
+                                            <a target="_blank" href="#">
+                                                <img src="v3/images/icons/instagram.svg" alt="instagram"/>
+                                            </a>
+                                            <a target="_blank" href="#">
+                                                <img src="v3/images/icons/telegram.svg" alt="telegram"/>
+                                            </a>
+                                            <a target="_blank" href="#">
+                                                <img src="v3/images/icons/youtube.svg" alt="youtube"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer-bottom">
+                                <p>Disclaimer: All content and information provided on this website are for educational and informational purposes only, specifically relating to trading in financial markets. They should not be construed as specific investment recommendations, endorsements, or solicitations to buy or sell securities or any other investment instruments. It's emphasized that trading in financial markets carries inherent risks, and potential traders are advised not to invest more than they can afford to lose.</p>
+                                <p>AkashFT does not provide direct broker services, trading services, or hold custody of any investor funds. The Company is also not a licensed investment service provider and does not offer any services that would fall under such categorization. Any references to "trading" or "trader" on our platform should be understood as notional or fictitious trading on demo accounts. This website is operated under the jurisdiction of applicable local laws and regulations. AkashFTchange, LLC assumes no responsibility or liability for any misinterpretation, misuse, or reliance on the information provided on this website. Trading Futures, Options on Futures and FOREX involves substantial risk of loss and is not suitable for all investors. Opinions, market data, and recommendations are subject to change without notice. Past performance is not indicative of future results.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            <%- include('partials/translator') %>
+</body>
+        </div>
+        <script id="__NEXT_DATA__" type="application/json">
+            {
+                "props": {
+                    "pageProps": {}
+                },
+                "page": "/forex-disclaimer",
+                "query": {},
+                "buildId": "261cfbef0c536787ab01a5cddd4ddb867db3e140",
+                "nextExport": true,
+                "autoExport": true,
+                "isFallback": false
+            }
+        </script>
+        <script nomodule="" src="_next/static/chunks/polyfills-1169f5730582a0469111.js"></script>
+        <script src="_next/static/chunks/main-c3046b34bf32970c4871.js" async=""></script>
+        <script src="_next/static/chunks/webpack-97ee428d5ed314422498.js" async=""></script>
+        <script src="_next/static/chunks/framework.18d558d2b4c8a3aacdb2.js" async=""></script>
+        <script src="_next/static/chunks/99b4e000.c5c78fc6aa82530ec5d7.js" async=""></script>
+        <script src="_next/static/chunks/commons.1a2f0beb68dde63ffc95.js" async=""></script>
+        <script src="_next/static/chunks/bda67a701e81d321d21121d2a3aa75751812206b.b39e4e79949dc0971ec5.js" async=""></script>
+        <script src="_next/static/chunks/styles.e722d27ed0312f91b06b.js" async=""></script>
+        <script src="_next/static/chunks/pages/_app-b701e4ec73f42b17b6ce.js" async=""></script>
+        <script src="_next/static/chunks/252f366e.adfc61d9d6639236f16b.js" async=""></script>
+        <script src="_next/static/chunks/1bfc9850.bf7dab372c58d75cfb60.js" async=""></script>
+        <script src="_next/static/chunks/0c428ae2.9d5d32ec6366289a5347.js" async=""></script>
+        <script src="_next/static/chunks/d7eeaac4.1f2c6e7793a86efbc06e.js" async=""></script>
+        <script src="_next/static/chunks/e7cb5cc3.cd6d586ce09049942c9e.js" async=""></script>
+        <script src="_next/static/chunks/75fc9c18.1ab15776d0aba06a30e0.js" async=""></script>
+        <script src="_next/static/chunks/621227271c38d38d250eb42584f47fc6b0984f03.09f7b7b2f503907c811d.js" async=""></script>
+        <script src="_next/static/chunks/997c21c6168a7ce6d104ee1cdfe77bfeed6a8ff7.8b8ec6aaade120bb8291.js" async=""></script>
+        <script src="_next/static/chunks/238de9e4393745a1149717717f00b0bf7220463f.df3018d32db5077dca23.js" async=""></script>
+        <script src="_next/static/chunks/pages/index-56321ca24cc2e571bf74.js" async=""></script>
+        <script src="_next/static/261cfbef0c536787ab01a15cddd4ddb867db3e140/_buildManifest.js" async=""></script>
+        <script src="_next/static/261cfbef0c536787ab01a15cddd4ddb867db3e140/_ssgManifest.js" async=""></script>
+    </body>
+</html>

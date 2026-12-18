@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AkashFT Login</title>
+  <!-- Include necessary CSS from homepage for modals -->
+  <link rel="stylesheet" href="https://cdn.tailwindcss.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <link rel="stylesheet" href="css/cartModal.css"/>
+  <link rel="stylesheet" href="css/planModal.css"/>
+  <link rel="stylesheet" href="css/checkout.css"/>
+  <link rel="stylesheet" href="fonts/stylesheet.css"/>
+  <link rel="stylesheet" href="assets/css/global.css"/>
+  <link rel="stylesheet" href="assets/dist/output.css"/>
+  <link rel="stylesheet" href="v3/css/common.css"/>
+  <link rel="stylesheet" href="v3/css/style.css"/>
+  <link rel="stylesheet" href="v3/css/custom.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      max-width: 1200px;
+      height: 100vh;
+    }
+
+    /* Left background with SVG chart */
+    .left {
+      flex: 1;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+    }
+
+    /* Right form section */
+    .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #000;
+      padding: 20px;
+    }
+
+    .form-box {
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .form-box h2 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .form-box h2 span {
+      color: #d6a531;
+    }
+
+    .form-box p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: #1b1b1b;
+      color: #fff;
+    }
+
+    .input-group input::placeholder {
+      color: #888;
+    }
+
+    .input-group .error-message {
+      position: absolute;
+      bottom: -20px;
+      left: 0;
+      color: #ff6b6b;
+      font-size: 12px;
+      display: none;
+    }
+
+    .input-group.error input {
+      border: 2px solid #ff6b6b;
+    }
+
+    .input-group.error .error-message {
+      display: block;
+    }
+
+    .forgot {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .forgot a {
+      color: #2d9cdb;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      background: linear-gradient(to right, #d6a531, #f0c85d);
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .login-btn:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .login-btn.loading::after {
+      content: '';
+      position: absolute;
+      right: 15px;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .register {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .register a {
+      color: #2d9cdb;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loading-overlay.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #d6a531;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      .left {
+        display: none;
+      }
+      .right {
+        width: 100%;
+        height: 100vh;
+      }
+    }
+
+    /* Animations */
+    .candlestick {
+      transform: scaleY(0);
+      transform-origin: bottom;
+      animation: rise 1s ease-out forwards;
+    }
+
+    .candlestick:nth-child(1) { animation-delay: 0.2s; }
+    .candlestick:nth-child(2) { animation-delay: 0.4s; }
+    .candlestick:nth-child(3) { animation-delay: 0.6s; }
+    .candlestick:nth-child(4) { animation-delay: 0.8s; }
+    .candlestick:nth-child(5) { animation-delay: 1s; }
+    .candlestick:nth-child(6) { animation-delay: 1.2s; }
+    .candlestick:nth-child(7) { animation-delay: 1.4s; }
+    .candlestick:nth-child(8) { animation-delay: 1.6s; }
+    .candlestick:nth-child(9) { animation-delay: 1.8s; }
+    .candlestick:nth-child(10) { animation-delay: 2s; }
+
+    @keyframes rise {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    .line-chart {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 2.5s ease forwards 2.2s;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Modal Styles from Homepage */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: #facc15;
+    }
+
+    .plans {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .plan {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .plan:hover::before {
+      left: 100%;
+    }
+
+    .plan:hover {
+      border-color: #facc15;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .plan.selected {
+      border-color: #facc15;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.3);
+    }
+
+    .plan h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .plan p {
+      margin: 0 0 1rem 0;
+      font-weight: bold;
+      color: #facc15;
+      font-size: 1.1rem;
+    }
+
+    .plan button {
+      background: transparent;
+      border: 1px solid #facc15;
+      color: #facc15;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .plan button:hover {
+      background: #facc15;
+      color: #000;
+    }
+
+    .plan.selected button {
+      background: #000;
+      color: #facc15;
+      border-color: #000;
+    }
+
+    .continue-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+    }
+
+    .continue-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .details-modal {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease-out;
+    }
+
+    .details-modal h3 {
+      margin: 0 0 0.5rem 0;
+      color: #333;
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .details-modal p {
+      font-weight: bold;
+      color: #facc15;
+      margin: 0 0 1.5rem 0;
+      font-size: 1.1rem;
+    }
+
+    .details-modal ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .details-modal li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .details-modal li:last-child {
+      border-bottom: none;
+    }
+
+    .cart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .cart-modal.active {
+      display: flex;
+    }
+
+    @media (max-width: 1023px) {
+      .cart-modal {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .cart-items, .order-summary {
+        max-width: 90%;
+        margin: 0.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cart-modal {
+        flex-direction: row;
+        gap: 2rem;
+      }
+      
+      .cart-items {
+        flex: 2;
+        max-width: 60%;
+      }
+      
+      .order-summary {
+        flex: 1;
+        max-width: 35%;
+      }
+    }
+
+    .cart-items, .order-summary {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      margin: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .cart-items {
+      flex: 2;
+    }
+
+    .order-summary {
+      flex: 1;
+    }
+
+    .button {
+      width: 100%;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+
+    .summary-line span:first-child {
+      font-weight: 500;
+    }
+
+    .summary-line span:last-child {
+      font-weight: bold;
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="container">
+    <div class="left">
+      <!-- Embedded SVG Chart with Animations -->
+      <svg class="chart-bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#d6a531" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Vertical bars (candlesticks) -->
+        <rect class="candlestick" x="50" y="200" width="10" height="200" fill="url(#grad)"/>
+        <rect class="candlestick" x="100" y="300" width="10" height="150" fill="url(#grad)"/>
+        <rect class="candlestick" x="150" y="250" width="10" height="250" fill="url(#grad)"/>
+        <rect class="candlestick" x="200" y="280" width="10" height="220" fill="url(#grad)"/>
+        <rect class="candlestick" x="250" y="320" width="10" height="160" fill="url(#grad)"/>
+        <rect class="candlestick" x="300" y="180" width="10" height="300" fill="url(#grad)"/>
+        <rect class="candlestick" x="350" y="260" width="10" height="200" fill="url(#grad)"/>
+        <rect class="candlestick" x="400" y="340" width="10" height="160" fill="url(#grad)"/>
+        <rect class="candlestick" x="450" y="280" width="10" height="220" fill="url(#grad)"/>
+        <rect class="candlestick" x="500" y="200" width="10" height="240" fill="url(#grad)"/>
+
+        <!-- Line chart -->
+        <polyline 
+          class="line-chart"
+          points="50,400 100,350 150,380 200,300 250,360 300,250 350,310 400,420 450,300 500,280 550,350" 
+          fill="none" 
+          stroke="#d6a531" 
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+
+    <div class="right">
+      <div class="form-box">
+        <h2>Welcome To <span>AkashFT</span></h2>
+        <p>Please enter your AkashFT username and password to login to your account</p>
+        
+        <form id="loginForm" method="POST" action="/login">
+          <div class="input-group" id="emailGroup">
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <div class="error-message" id="emailError"></div>
+          </div>
+          
+          <div class="input-group" id="passwordGroup">
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            <div class="error-message" id="passwordError"></div>
+          </div>
+          
+          <div class="forgot">
+            <a href="#" id="forgotPassword">Forgot password?</a>
+          </div>
+          
+          <button type="submit" class="login-btn" id="loginBtn">
+            Login
+          </button>
+        </form>
+        
+        <div class="register">
+          Don't have an account? <a href="/checkout" class="register-btn">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    </div>
+
+  <!--  -->
+    <!-- Smartsupp Live Chat script -->
+<script type="text/javascript">
+var _smartsupp = _smartsupp || {};
+_smartsupp.key = 'd13824cfd6a4a9640bf64a8eac6baf21d1b64996';
+window.smartsupp||(function(d) {
+  var s,c,o=smartsupp=function(){ o._.push(arguments)};o._=[];
+  s=d.getElementsByTagName('script')[0];c=d.createElement('script');
+  c.type='text/javascript';c.charset='utf-8';c.async=true;
+  c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
+})(document);
+</script>
+<noscript> Powered by <a href=“https://www.smartsupp.com” target=“_blank”>Smartsupp</a></noscript>
+
+  <!--  -->
+
+  <!-- JavaScript for Enhanced Login Functionality -->
+  <script>
+    let selectedPlan = null;
+
+    const planDetails = {};
+// DOM Elements
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    const emailGroup = document.getElementById('emailGroup');
+    const passwordGroup = document.getElementById('passwordGroup');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const registerBtn = document.querySelector('.register-btn');
+    const mainModal = document.getElementById('mainModal');
+    const cartModal = document.querySelector('.cart-modal');
+    const closePlanModalBtn = document.getElementById('closePlanModal');
+    const closeCartModalBtn = document.getElementById('closeCartModal');
+    const detailsOverlay = document.getElementById('detailsOverlay');
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const newCheckoutBtn = document.getElementById('newCheckoutBtn');
+
+    // Initialize modals
+    if (mainModal) mainModal.style.display = 'none';
+    if (cartModal) cartModal.style.display = 'none';
+    if (detailsOverlay) detailsOverlay.style.display = 'none';
+
+    // Enhanced form validation
+    function validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    function showFieldError(field, message) {
+      field.classList.add('error');
+      const errorElement = field.querySelector('.error-message');
+      if (errorElement) {
+        errorElement.textContent = message;
+      }
+    }
+
+    function clearFieldError(field) {
+      field.classList.remove('error');
+      const errorElement = field.querySelector('.error-message');
+      if (errorElement) {
+        errorElement.textContent = '';
+      }
+    }
+
+    function validateForm() {
+      let isValid = true;
+
+      // Validate email
+      const emailValue = emailInput.value.trim();
+      clearFieldError(emailGroup);
+      if (!emailValue) {
+        showFieldError(emailGroup, 'Email is required');
+        isValid = false;
+      } else if (!validateEmail(emailValue)) {
+        showFieldError(emailGroup, 'Please enter a valid email address');
+        isValid = false;
+      }
+
+      // Validate password
+      const passwordValue = passwordInput.value;
+      clearFieldError(passwordGroup);
+      if (!passwordValue) {
+        showFieldError(passwordGroup, 'Password is required');
+        isValid = false;
+      } else if (passwordValue.length < 6) {
+        showFieldError(passwordGroup, 'Password must be at least 6 characters');
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    // Show SweetAlert messages
+    function showAlert(type, title, message, options = {}) {
+      const defaultOptions = {
+        confirmButtonColor: '#facc15',
+        timer: type === 'success' ? 2000 : null,
+        allowOutsideClick: type !== 'error',
+        ...options
+      };
+
+      return Swal.fire({
+        icon: type,
+        title: title,
+        text: message,
+        ...defaultOptions
+      });
+    }
+
+    // Show loading state
+    function showLoading() {
+      loadingOverlay.classList.add('active');
+      loginBtn.disabled = true;
+      loginBtn.classList.add('loading');
+      loginBtn.textContent = 'Logging in...';
+    }
+
+    // Hide loading state
+    function hideLoading() {
+      loadingOverlay.classList.remove('active');
+      loginBtn.disabled = false;
+      loginBtn.classList.remove('loading');
+      loginBtn.textContent = 'Login';
+    }
+
+    // Handle login form submission
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (!validateForm()) {
+          return;
+        }
+
+        showLoading();
+
+        try {
+          const formData = new FormData(loginForm);
+          const data = {
+            email: formData.get('email').trim().toLowerCase(),
+            password: formData.get('password')
+          };
+
+          console.log('Login attempt:', data.email);
+
+          const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(data)
+          });
+
+          const result = await response.json();
+          console.log('Login response:', result);
+
+          if (response.ok) {
+            // For successful login, show success message and redirect
+            // Keep loading state until redirect
+            await showAlert('success', 'Login Successful!', result.message || 'Welcome back!');
+            
+            // Redirect based on user type
+            const redirectUrl = result.redirectUrl || '/dashboard';
+            window.location.href = redirectUrl;
+            
+          } else {
+            // For errors, immediately hide loading and show error
+            hideLoading();
+            const errorMessage = result.message || result.errors?.email || result.errors?.password || 'Login failed. Please try again.';
+            
+            await showAlert('error', 'Login Failed', errorMessage, {
+              allowOutsideClick: true
+            });
+          }
+          
+        } catch (error) {
+          // For network errors, immediately hide loading and show error
+          hideLoading();
+          console.error('Login error:', error);
+          await showAlert('error', 'Network Error', 'Failed to connect to server. Please check your connection and try again.');
+        }
+      });
+    }
+
+    // Real-time form validation
+    if (emailInput) {
+      emailInput.addEventListener('blur', () => {
+        const emailValue = emailInput.value.trim();
+        clearFieldError(emailGroup);
+        if (emailValue && !validateEmail(emailValue)) {
+          showFieldError(emailGroup, 'Please enter a valid email address');
+        }
+      });
+    }
+
+    if (passwordInput) {
+      passwordInput.addEventListener('blur', () => {
+        const passwordValue = passwordInput.value;
+        clearFieldError(passwordGroup);
+        if (passwordValue && passwordValue.length < 6) {
+          showFieldError(passwordGroup, 'Password must be at least 6 characters');
+        }
+      });
+    }
+
+    // Forgot password handler (placeholder)
+    const forgotPassword = document.getElementById('forgotPassword');
+    if (forgotPassword) {
+      forgotPassword.addEventListener('click', (e) => {
+        e.preventDefault();
+        showAlert('info', 'Forgot Password', 'Password reset functionality will be available soon. Please contact support@akashft.com for assistance.');
+      });
+    }
+
+    // Modal functionality (unchanged)
+    function selectPlan() { /* plan modal removed */ }
+
+    function openDetails() { /* plan modal removed */ }
+
+    function closeDetails() { /* plan modal removed */ }
+
+    // Modal event handlers
+    document.addEventListener('DOMContentLoaded', function () {
+      const continueBtn = document.getElementById('addToCartBtn');
+      if (continueBtn && !selectedPlan) {
+        continueBtn.disabled = true;
+        continueBtn.textContent = '• SELECT A PLAN TO CONTINUE';
+      }
+
+      // Register / Get Started button redirects to checkout registration
+      if (registerBtn) {
+        registerBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = '/checkout';
+        });
+      }
+
+      // Close plan modal
+      if (closePlanModalBtn) {
+        closePlanModalBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (mainModal) {
+            mainModal.style.display = 'none';
+            mainModal.classList.remove('active');
+          }
+        });
+      }
+
+      // Close cart modal
+      if (closeCartModalBtn) {
+        closeCartModalBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (cartModal) {
+            cartModal.style.display = 'none';
+            cartModal.classList.remove('active');
+          }
+        });
+      }
+
+      // Close details modal
+      const closeDetailsBtn = document.querySelector('#detailsOverlay .close-btn');
+      if (closeDetailsBtn) {
+        closeDetailsBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeDetails();
+        });
+      }
+
+      // Overlay click handlers
+      if (mainModal) {
+        mainModal.addEventListener('click', (e) => {
+          if (e.target === mainModal) {
+            mainModal.style.display = 'none';
+            mainModal.classList.remove('active');
+          }
+        });
+      }
+
+      if (cartModal) {
+        cartModal.addEventListener('click', (e) => {
+          if (e.target === cartModal) {
+            cartModal.style.display = 'none';
+            cartModal.classList.remove('active');
+          }
+        });
+      }
+
+      if (detailsOverlay) {
+        detailsOverlay.addEventListener('click', (e) => {
+          if (e.target === detailsOverlay) {
+            closeDetails();
+          }
+        });
+      }
+
+      // Add to cart functionality
+      if (addToCartBtn) {
+        addToCartBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (selectedPlan) {
+            const planDetailsObj = planDetails[selectedPlan];
+            const cartItemsList = document.getElementById('cartItemsList');
+            const selectedPlanInfo = document.getElementById('selectedPlanInfo');
+            const cartPlanTitle = document.getElementById('cartPlanTitle');
+            const cartPlanPrice = document.getElementById('cartPlanPrice');
+            const totalPrice = document.getElementById('totalPrice');
+            const totalVolume = document.getElementById('totalVolume');
+
+            cartItemsList.style.display = 'none';
+            selectedPlanInfo.style.display = 'block';
+            cartPlanTitle.textContent = planDetailsObj.title;
+            cartPlanPrice.textContent = planDetailsObj.price;
+
+            let priceValue = 0;
+            if (selectedPlan === 'monthly') priceValue = 149;
+            else if (selectedPlan === '6months') priceValue = 749;
+            else if (selectedPlan === 'annual') priceValue = 999;
+            else if (selectedPlan === 'gold') priceValue = 2999;
+
+            totalPrice.textContent = `$${priceValue.toLocaleString()}.00`;
+            totalVolume.textContent = priceValue;
+
+            if (mainModal) {
+              mainModal.style.display = 'none';
+              mainModal.classList.remove('active');
+            }
+            if (cartModal) {
+              cartModal.style.display = 'flex';
+              cartModal.classList.add('active');
+            }
+          } else {
+            showAlert('warning', 'No Plan Selected', 'Please select a plan first.');
+          }
+        });
+      }
+
+      // New checkout button
+      if (newCheckoutBtn) {
+        newCheckoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (selectedPlan) {
+            window.location.href = '/checkout';
+          } else {
+            showAlert('warning', 'No Plan Selected', 'Please select a plan first.');
+          }
+        });
+      }
+    });
+
+    // Global error handler for uncaught errors
+    window.addEventListener('error', (e) => {
+      console.error('Global error:', e.error);
+      showAlert('error', 'An Error Occurred', 'Something went wrong. Please try again.');
+    });
+  </script>
+<%- include('partials/translator') %>
+</body>
+</html>

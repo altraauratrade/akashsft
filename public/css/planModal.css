@@ -1,0 +1,210 @@
+/* Overlay background */
+.overlay#mainModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none; /* Hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Show overlay when active */
+.overlay#mainModal[style*="display: flex"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Main modal box */
+.overlay#mainModal .modal {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  text-align: left;
+  position: relative;
+  z-index: 1001; /* Above overlay */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: block !important; /* Force visibility */
+  visibility: visible !important; /* Ensure visibility */
+}
+
+/* Ensure modal content is visible when overlay is active */
+.overlay#mainModal[style*="display: flex"] .modal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay#mainModal .modal h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+}
+
+/* Plans grid (default desktop view) */
+.overlay#mainModal .plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.overlay#mainModal .plan {
+  background: #222;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+  transition: border 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.overlay#mainModal .plan:hover {
+  border: 2px solid gold;
+}
+
+.overlay#mainModal .plan.selected {
+  border: 2px solid gold;
+  box-shadow: 0 0 10px gold;
+}
+
+.overlay#mainModal .plan h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.overlay#mainModal .plan p {
+  color: gold;
+  margin: 5px 0;
+}
+
+.overlay#mainModal .plan button {
+  background: none;
+  border: none;
+  color: gold;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Continue button */
+.overlay#mainModal .continue-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, gold, orange);
+  font-weight: bold;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.overlay#mainModal .continue-btn:hover {
+  background: linear-gradient(to right, #e6b800, #ff8c00);
+}
+
+/* Details modal */
+.overlay#detailsOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.overlay#detailsOverlay[style*="display: flex"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay#detailsOverlay .details-modal {
+  background: #111;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  z-index: 1001;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: block !important; /* Force visibility */
+  visibility: visible !important; /* Ensure visibility */
+}
+
+.overlay#detailsOverlay[style*="display: flex"] .details-modal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.overlay#detailsOverlay .details-modal h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.overlay#detailsOverlay .details-modal p {
+  color: gold;
+  margin-bottom: 15px;
+}
+
+.overlay#detailsOverlay .details-modal ul {
+  list-style: none;
+  padding: 0;
+}
+
+.overlay#detailsOverlay .details-modal li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.overlay#detailsOverlay .details-modal li::before {
+  content: "✔ ";
+  color: gold;
+}
+
+/* Close button */
+.overlay .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  color: gold;
+  font-size: 18px;
+  border: none;
+  background: none;
+  transition: color 0.3s;
+}
+
+.overlay .close-btn:hover {
+  color: #ffcc00;
+}
+
+/* Responsive: make plans stack on small & medium screens */
+@media (max-width: 768px) {
+  .overlay#mainModal .plans {
+    grid-template-columns: 1fr; /* stack vertically */
+  }
+}
