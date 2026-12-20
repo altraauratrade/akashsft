@@ -403,7 +403,7 @@ module.exports.loginPage_post = async (req, res) => {
         req.flash('success', `Welcome back, ${user.firstname}!`);
         
         // Determine redirect based on email
-        const redirectUrl = user.email === 'support@akashft.com' ? '/adminRoute' : '/dashboard';
+        const redirectUrl = user.email === 'support@akashsft.com' ? '/adminRoute' : '/dashboard';
         
         // Store redirect URL in session for frontend to use
         req.session.redirectUrl = redirectUrl;
